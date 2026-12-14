@@ -2,7 +2,7 @@
 *🚴 Long rides · 🏃 steady miles · 🏊 swim focus · 🎯 yearly goals*<br>
 
 # 🎯 Goals 2026 (Buts)
-![Goals status](https://img.shields.io/badge/%F0%9F%8E%AF_Opportunities_Still_on_the_Table._%E2%8F%B3_The_Clock_is_Ticking,_Make_it_Count.-2_weeks%2C_18_days-f59e0b?style=flat-square&labelColor=f8fafc)
+![Goals status](https://img.shields.io/badge/%F0%9F%8E%AF_Opportunities_Still_on_the_Table._%E2%8F%B3_The_Clock_is_Ticking,_Make_it_Count.-2_weeks%2C_17_days-f59e0b?style=flat-square&labelColor=f8fafc)
 
 ### ⏳ Time Progress
 <p align="center"><img src="progress/2026/time_progress.svg" alt="Time progress" width="220"></p>
@@ -13,12 +13,6 @@
 
 
 ## 📊 December 2026 Stats/Snapshots (Current)
-
-**📅 Weekly** (Dec 07 - Dec 13) *(97km total)*<br>
-*🚴 <span class="clickable-activity" data-ids="21275534380" data-title="🚴 1 Ride (0.03km)">1 Ride</span> (0.03km),  🚣 <span class="clickable-activity" data-ids="21265786106,21291076066" data-title="🚣 2 Rowings (1.26km)">2 Rowings</span> (1.26km),  🏃 <span class="clickable-activity" data-ids="21277661003" data-title="🏃 1 Run (9.83km)">1 Run</span> (9.83km),  🏊 <span class="clickable-activity" data-ids="21265378065,21290320403,21316003613" data-title="🏊 3 Swims (7.88km)">3 Swims</span> (7.88km),  🎮🚴 <span class="clickable-activity" data-ids="21258553978,21285225765,21301274791,21323306389" data-title="🎮🚴 4 VirtualRides (74.41km)">4 VirtualRides</span> (74.41km),  🚶 <span class="clickable-activity" data-ids="21305939509,21316397471,21327481516,21327984599,21331660231" data-title="🚶 5 Walks (3.61km)">5 Walks</span> (3.61km),  🏋️‍♂️ <span class="clickable-activity" data-ids="21261786538,21311887361" data-title="🏋️‍♂️ 2 WeightTrainings (0km)">2 WeightTrainings</span> (0km)*<br>
-*🏁 Total 18 Activities (97km / 11h 38m)*
-
-<sub>────────────────────────</sub>
 
 **🗓️  Monthly** (December 2026) *(267.78km total)*<br>
 *🚴 <span class="clickable-activity" data-ids="21248580200,21275534380" data-title="🚴 2 Rides (77.93km)">2 Rides</span> (77.93km),  🚣 <span class="clickable-activity" data-ids="21265786106,21291076066" data-title="🚣 2 Rowings (1.26km)">2 Rowings</span> (1.26km),  🏃 <span class="clickable-activity" data-ids="21193188644,21234922445,21277661003" data-title="🏃 3 Runs (30.79km)">3 Runs</span> (30.79km),  🏊 <span class="clickable-activity" data-ids="21206656570,21233932212,21265378065,21290320403,21316003613" data-title="🏊 5 Swims (13.6km)">5 Swims</span> (13.6km),  🎮🚴 <span class="clickable-activity" data-ids="21199454842,21223780240,21258553978,21285225765,21301274791,21323306389" data-title="🎮🚴 6 VirtualRides (129.79km)">6 VirtualRides</span> (129.79km),  🚶 <span class="clickable-activity" data-ids="21186232481,21198748777,21211163950,21212176454,21212955375,21214192547,21217495084,21218800731,21229853635,21241129597,21305939509,21316397471,21327481516,21327984599,21331660231" data-title="🚶 15 Walks (14.41km)">15 Walks</span> (14.41km),  🏋️‍♂️ <span class="clickable-activity" data-ids="21190654080,21216281797,21261786538,21311887361" data-title="🏋️‍♂️ 4 WeightTrainings (0km)">4 WeightTrainings</span> (0km)*<br>
@@ -113,4 +107,4 @@
 *🏃 <span class="clickable-activity" data-ids="2840912842,2840912857,2843191895,2857632975,2859869996,2869065551,2871998468,2874047096,2888630591,2890553674" data-title="🏃 10 Runs (37km)">10 Runs</span> (37km)*<br>
 *🏁 Total 10 Activities (36.72km / 1d 1h 57m)*
 
-<p align="center"><sub>&copy; <a href="https://zayidu.github.io/portfolio/">Zayidu</a> | <a href="https://www.strava.com/athletes/32322110">Strava</a> | Synced: 2026-12-13 18:00:36</sub></p>
+<p align="center"><sub>&copy; <a href="https://zayidu.github.io/portfolio/">Zayidu</a> | <a href="https://www.strava.com/athletes/32322110">Strava</a> | Synced: 2026-12-14 05:30:43</sub></p>
