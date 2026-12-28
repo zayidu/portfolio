@@ -1,0 +1,393 @@
+/* Day / dark mode.
+   Day mode is css/styles.css, unchanged. Dark colours apply only while
+   <html data-theme="dark"> is set (see scripts/theme.js), and only on screen,
+   so printing always uses the day colours. */
+
+/* Toggle button: fixed, centred under the language switch (.top-right).
+---------------------------------- */
+.theme-toggle {
+  position: fixed;
+  top: 109px;
+  right: 28px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.98);
+  color: #2f3061;
+  border: 1px solid rgba(47, 48, 97, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Without JavaScript the button stays hidden */
+.theme-toggle[hidden] {
+  display: none;
+}
+
+/* Larger touch area, same visual size */
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  bottom: -5px;
+  left: -5px;
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid #2997ff;
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 19px;
+  height: 19px;
+  pointer-events: none;
+}
+
+.theme-toggle .theme-toggle__sun,
+:root[data-theme='dark'] .theme-toggle .theme-toggle__moon {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-toggle .theme-toggle__sun {
+  display: block;
+}
+
+/* Narrowest phones: line up with the switch's right edge, clear of the photo */
+@media screen and (max-width: 340px) {
+  .theme-toggle {
+    right: 15px;
+  }
+}
+
+@media print {
+  .theme-toggle {
+    display: none;
+  }
+}
+
+/* Dark colours
+   Paint only: nothing here may change size, spacing or position.
+   Neutral blacks and greys, white headings, and one blue for anything clickable.
+---------------------------------- */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --dark-base: #1c1c1e;
+    --dark-raised: #272729;
+    --dark-card: #2c2c2e;
+    --dark-control: #3a3a3c;
+    --dark-line: #5a5a5e;
+    --dark-text: #dcdce0;
+    --dark-muted: #b0b0b5;
+    --dark-strong: #f5f5f7;
+    --dark-link: #2997ff;
+    --dark-link-hover: #7cc0ff;
+  }
+
+  :root[data-theme='dark'] body {
+    background: var(--dark-base);
+    color: var(--dark-text);
+  }
+
+  /* Text hierarchy: headings, then names and key terms, then body */
+  :root[data-theme='dark'] section h2,
+  :root[data-theme='dark'] footer h2 {
+    color: var(--dark-strong);
+  }
+
+  :root[data-theme='dark'] section h3,
+  :root[data-theme='dark'] section h4,
+  :root[data-theme='dark'] section strong {
+    color: var(--dark-strong);
+  }
+
+  :root[data-theme='dark'] .item-details h3 + p {
+    color: var(--dark-muted);
+  }
+
+  :root[data-theme='dark'] section li::marker {
+    color: #6e6e73;
+  }
+
+  /* Links */
+  :root[data-theme='dark'] section a,
+  :root[data-theme='dark'] .widget-description .widget-link {
+    color: var(--dark-link);
+  }
+
+  :root[data-theme='dark'] section a:hover,
+  :root[data-theme='dark'] section a:focus,
+  :root[data-theme='dark'] .widget-description .widget-link:hover,
+  :root[data-theme='dark'] .widget-description .widget-link:focus {
+    color: var(--dark-link-hover);
+  }
+
+  :root[data-theme='dark'] .job-details h3 a {
+    color: var(--dark-strong);
+  }
+
+  :root[data-theme='dark'] .job-details h3 a:hover,
+  :root[data-theme='dark'] .job-details h3 a:focus {
+    color: var(--dark-link);
+  }
+
+  /* Navigation */
+  :root[data-theme='dark'] nav {
+    background: rgba(44, 44, 46, 0.86);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  :root[data-theme='dark'] nav a {
+    color: var(--dark-text);
+  }
+
+  :root[data-theme='dark'] nav a:hover,
+  :root[data-theme='dark'] nav a:focus {
+    color: #fff;
+  }
+
+  :root[data-theme='dark'] .nav-link-project {
+    color: var(--dark-link);
+    animation-name: darkProjectGlow;
+  }
+
+  :root[data-theme='dark'] .show-github .icon-github {
+    animation-name: darkGithubGlow;
+  }
+
+  /* Hero */
+  :root[data-theme='dark'] header {
+    background: radial-gradient(ellipse at 50% 40%, #48484c 0%, #303033 55%, #232325 100%);
+    color: var(--dark-strong);
+  }
+
+  :root[data-theme='dark'] .profile-img {
+    /* Ring only: .content-wrap clips anything wider into a straight edge */
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+  }
+
+  /* Liquid glass: language switch and day / dark button */
+  :root[data-theme='dark'] .switch,
+  :root[data-theme='dark'] .theme-toggle {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.06) 42%, rgba(255, 255, 255, 0.16) 100%),
+      rgba(44, 44, 46, 0.5);
+    -webkit-backdrop-filter: blur(14px) saturate(180%) brightness(0.72);
+    backdrop-filter: blur(14px) saturate(180%) brightness(0.72);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 2px rgba(255, 255, 255, 0.14),
+      0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  :root[data-theme='dark'] .switch {
+    animation-name: darkGlassPulse;
+  }
+
+  :root[data-theme='dark'] .theme-toggle {
+    color: #ffd60a;
+  }
+
+  /* The pill itself is the glass, so the layer holding the icon is clear */
+  :root[data-theme='dark'] .slider,
+  :root[data-theme='dark'] .slider-en {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  /* Black globe icon, turned white */
+  :root[data-theme='dark'] .slider-en {
+    filter: invert(1);
+  }
+
+  :root[data-theme='dark'] .language-label {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Sections alternate between the two surfaces */
+  :root[data-theme='dark'] .overall-experience,
+  :root[data-theme='dark'] .certification,
+  :root[data-theme='dark'] .projects {
+    background: var(--dark-base);
+    color: var(--dark-text);
+  }
+
+  :root[data-theme='dark'] .work-experience {
+    background: var(--dark-raised);
+    color: var(--dark-text);
+  }
+
+  :root[data-theme='dark'] .divider > section,
+  :root[data-theme='dark'] .job-item {
+    border-bottom-color: var(--dark-line);
+  }
+
+  /* DELF B2: one rounded panel, lit from its edges in the French blue and red */
+  :root[data-theme='dark'] .flag {
+    background: var(--dark-card);
+    border-color: transparent;
+    border-radius: 18px;
+  }
+
+  :root[data-theme='dark'] .delf-b2 {
+    background: var(--dark-card);
+    color: var(--dark-text);
+  }
+
+  :root[data-theme='dark'] .flag:before {
+    background: linear-gradient(to right, #0a50c8 0%, rgba(10, 80, 200, 0.42) 22%, rgba(10, 80, 200, 0) 56%);
+    border-radius: 17px 0 0 17px;
+  }
+
+  :root[data-theme='dark'] .flag:after {
+    background: linear-gradient(to left, #dc2f3c 0%, rgba(220, 47, 60, 0.42) 22%, rgba(220, 47, 60, 0) 56%);
+    border-radius: 0 17px 17px 0;
+  }
+
+  /* Pictures: less glare, soft corners */
+  :root[data-theme='dark'] img.delf-b2-content-img,
+  :root[data-theme='dark'] .project-item img:not(.project-title-logo) {
+    filter: brightness(0.9);
+    border-radius: 8px;
+  }
+
+  :root[data-theme='dark'] img.delf-b2-content-img:hover,
+  :root[data-theme='dark'] .project-item img:not(.project-title-logo):hover {
+    filter: none;
+  }
+
+  /* The AWS logo has dark lettering, so it keeps a light tile behind it */
+  :root[data-theme='dark'] .project-item .project-title-logo {
+    background: #fff;
+    border-radius: 4px;
+  }
+
+  /* Buttons */
+  :root[data-theme='dark'] .projects .btn {
+    background: #0071e3;
+    color: #fff;
+    border-radius: 8px;
+  }
+
+  :root[data-theme='dark'] .projects .btn:hover,
+  :root[data-theme='dark'] .projects .btn:focus {
+    background: #0064c8;
+    color: #fff;
+  }
+
+  :root[data-theme='dark'] .back-to-top {
+    background: var(--dark-control);
+    color: var(--dark-strong);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 22px rgba(0, 0, 0, 0.4);
+  }
+
+  :root[data-theme='dark'] .back-to-top:hover,
+  :root[data-theme='dark'] .back-to-top:focus {
+    background: #545458;
+  }
+
+  :root[data-theme='dark'] #project-live-btn,
+  :root[data-theme='dark'] .widget-description .widget-project-live-btn {
+    background-image: linear-gradient(270deg, #3a3a3c, #636366, #3a3a3c, #636366);
+    color: #fff;
+  }
+
+  /* Same photos as day mode, in greyscale under a dark veil */
+  :root[data-theme='dark'] .education {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.74)),
+      url('../images/sharon-mccutcheon-unsplash.jpg');
+    background-color: var(--dark-card);
+    background-blend-mode: normal, luminosity;
+  }
+
+  :root[data-theme='dark'] footer {
+    background: var(--dark-raised);
+    color: var(--dark-text);
+  }
+
+  :root[data-theme='dark'] footer a {
+    color: var(--dark-text);
+  }
+
+  :root[data-theme='dark'] footer a:hover,
+  :root[data-theme='dark'] footer a:focus {
+    color: #fff;
+  }
+}
+
+/* Solid buttons where glass is unsupported or the visitor asked for less of it */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root[data-theme='dark'] .switch,
+  :root[data-theme='dark'] .theme-toggle {
+    background: #48484a;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme='dark'] .switch,
+  :root[data-theme='dark'] .theme-toggle {
+    background: #48484a;
+  }
+}
+
+@media screen and (max-width: 859px) {
+  :root[data-theme='dark'] .education {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.74)),
+      url('../images/joanna-kosinska-unsplash.jpg');
+  }
+}
+
+/* Dark versions of the day mode glows, same rhythm */
+@keyframes darkProjectGlow {
+  0%,
+  100% {
+    color: #2997ff;
+    text-shadow: none;
+  }
+
+  50% {
+    color: #7cc0ff;
+    text-shadow: 0 0 10px rgba(41, 151, 255, 0.4);
+  }
+}
+
+@keyframes darkGithubGlow {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* Same movement as badgeBorderPulse in styles.css, with glass highlights */
+@keyframes darkGlassPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 2px rgba(255, 255, 255, 0.14),
+      0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  50% {
+    transform: scale(1.04);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), inset 0 -1px 2px rgba(255, 255, 255, 0.2),
+      0 8px 22px rgba(0, 0, 0, 0.4);
+  }
+}

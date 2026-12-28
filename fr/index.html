@@ -13,6 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Montserrat:wght@400;600&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <script src="../scripts/theme.js"></script>
 </head>
 
 <body>
@@ -74,6 +76,19 @@
           <img class="hero-corner-logo" src="../icons/aws-logo.png" alt="AWS" />
         </span>
       </div>
+
+      <!-- Day / dark mode toggle -->
+      <button class="theme-toggle" type="button" aria-label="Mode sombre" aria-pressed="false" title="Passer en mode sombre"
+        data-title-dark="Passer en mode sombre" data-title-day="Passer en mode jour" data-theme-toggle hidden>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M20.7 14.6A9 9 0 0 1 9.4 3.3a9 9 0 1 0 11.3 11.3Z" />
+        </svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </svg>
+      </button>
 
       <div class="content-wrap">
         <div class="column-narrow">
