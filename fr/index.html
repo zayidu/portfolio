@@ -1,861 +1,666 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
-<head>
-  <!-- <script src="https://use.fontawesome.com/6e47fdd73a.js"></script> -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zayidu Ansari, Passionné de Technologie + Développeur Full Stack</title>
-  <link rel="icon" href="../images/favicon.ico?v=2" />
-  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.1/css/all.css"
-    integrity="sha384-xxzQGERXS00kBmZW/6qxqJPyxW3UR0BPsL4c8ILaIWXva5kFi7TxkIIaMiKtqV1Q" crossorigin="anonymous" />
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Montserrat:wght@400;600&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
-  <link rel="stylesheet" href="../css/theme.css" />
-  <link rel="stylesheet" href="../css/motion.css" />
-  <script src="../scripts/theme.js"></script>
-</head>
-
-<body>
-  <main>
-    <!-- ***********************  À PROPOS / PROFIL  *********************** -->
-    <header id="about">
-      <!-- <a href="../files/zayidu-resume.pdf" download class="btn download">Télécharger PDF</a> -->
-      <nav id="nav">
-        <a href="#about">
-          <i class="material-icons hide-desktop">person</i>
-          <span class="hide-m">À propos</span></a>
-        <!-- <a href="#work"> -->
-        <a href="#overallExperience">
-          <i class="material-icons hide-desktop">work</i>
-          <span class="hide-m">Expériences</span></a>
-        <a href="#certification">
-          <i class="material-icons hide-desktop">stars</i>
-          <span class="hide-m">Certification</span></a>
-        <a href="#projects" class="nav-link-project">
-          <i class="material-icons hide-desktop">folder_special</i>
-          <span class="hide-m">Projet</span></a>
-        <a href="#education">
-          <i class="material-icons hide-desktop">school</i>
-          <span class="hide-m">Éducation</span></a>
-        <a href="#contact">
-          <i class="material-icons hide-desktop">contact_mail</i>
-          <span class="hide-m">Contact</span></a>
-        <a href="#certification-b2" class="b2-img-none">
-          <img class="b2-img" src="../images/france.png" alt="DELF B2" /></a>
-        <a href="https://github.com/zayidu" class="show-github" target="_blank">
-          <i class="fab fa-github icon-github" aria-hidden="true"></i>
-          <span class="hide-m"></span></a>
-      </nav>
-
-      <!-- SWITCH BUTTON -->
-      <div class="top-right">
-        <!-- <a href="https://zayidu.github.io/portfolio/" target="_self" class="switch" title="Click here for English Version"> -->
-        <!-- <a href="../index.html" target="_self" class="switch" title="Click here for English Version"> -->
-        <a href="../" target="_self" class="switch" title="Click here for English Version">
-          <!-- <a href="../index.html" target="_self" class="switch" title="Click here for English Version"> -->
-          <span class="slider-en round"></span>
-          <span class="language-label">EN</span>
-        </a>
-      </div>
-
-      <!-- Strava Follow Badge -->
-      <div class="strava-follow">
-        <a href="https://www.strava.com/athletes/32322110" target="_blank">
-          <img
-            src="https://img.shields.io/badge/Strava-Suivez--moi%20sur%20Strava-orange?style=for-the-badge&logo=strava&logoColor=white"
-            alt="Suivez-moi sur Strava">
-        </a>
-      </div>
-      <div class="hero-corner-logos" aria-label="SAP et AWS">
-        <span class="hero-corner-badge">
-          <img class="hero-corner-logo hero-corner-logo--sap" src="../icons/sap-logo.png" alt="SAP" />
-        </span>
-        <span class="hero-corner-badge">
-          <img class="hero-corner-logo" src="../icons/aws-logo.png" alt="AWS" />
-        </span>
-      </div>
-
-      <!-- Day / dark mode toggle -->
-      <button class="theme-toggle" type="button" aria-label="Mode sombre" aria-pressed="false" title="Passer en mode sombre"
-        data-title-dark="Passer en mode sombre" data-title-day="Passer en mode jour" data-theme-toggle hidden>
-        <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path fill="currentColor" d="M20.7 14.6A9 9 0 0 1 9.4 3.3a9 9 0 1 0 11.3 11.3Z" />
-        </svg>
-        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="4.5" fill="currentColor" />
-          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
-        </svg>
-      </button>
-
-      <div class="content-wrap">
-        <div class="column-narrow">
-          <img class="profile-img" src="../images/zayidu-profile.jpg" alt="Zayidu Ansari" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zayidu Ansari, architecte full-stack : SAP BTP, Fiori, AWS et React</title>
+    <meta
+      name="description"
+      content="Portfolio de Zayidu Ansari, architecte full-stack certifié SAP pour SAP BTP, Fiori et AWS, et développeur React. Expérience, certifications et projets."
+    />
+    <link rel="canonical" href="https://zayidu.github.io/portfolio/fr/" />
+    <link rel="alternate" hreflang="en" href="https://zayidu.github.io/portfolio/" />
+    <link rel="alternate" hreflang="fr" href="https://zayidu.github.io/portfolio/fr/" />
+    <link rel="alternate" hreflang="x-default" href="https://zayidu.github.io/portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Zayidu Ansari, architecte full-stack : SAP BTP, Fiori, AWS et React" />
+    <meta
+      property="og:description"
+      content="Portfolio de Zayidu Ansari, architecte full-stack certifié SAP pour SAP BTP, Fiori et AWS, et développeur React. Expérience, certifications et projets."
+    />
+    <meta property="og:url" content="https://zayidu.github.io/portfolio/fr/" />
+    <meta property="og:image" content="https://zayidu.github.io/portfolio/images/zayidu-profile.jpg" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="theme-color" content="#fafaf6" />
+    <link rel="icon" href="../images/favicon.ico?v=2" />
+    <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&amp;family=Montserrat:wght@400;600&amp;display=swap" />
+    <link rel="stylesheet" href="../css/circuit.css" />
+    <script src="../scripts/theme.js?v=3"></script>
+  </head>
+  <body>
+    <header id="hd">
+      <div class="bar">
+        <div class="lg">
+          <a class="nm" href="#about" aria-label="Zayidu Ansari, retour en haut de la page" title="Retour en haut"
+            >Zayidu<span> Ansari</span><i class="cur"></i></a
+          ><span><img src="../icons/sap-logo.png" alt="SAP" /></span><span><img src="../icons/aws-logo.png" alt="AWS" /></span>
         </div>
-        <div class="column-wide">
-          <ul class="title-name--container">
-            <li class="title-name--title" style=" --i:1">Z</li>
-            <li class="title-name--title" style=" --i:1.3">a</li>
-            <li class="title-name--title" style=" --i:1.6">y</li>
-            <li class="title-name--title" style=" --i:1.9">i</li>
-            <li class="title-name--title" style=" --i:2.2">d</li>
-            <li class="title-name--title" style=" --i:2.5">u</li>
-            <li class="title-name--title-gap" style=" --i:2.8"></li>
-            <li class="title-name--title" style=" --i:3.1">A</li>
-            <li class="title-name--title" style=" --i:3.4">n</li>
-            <li class="title-name--title" style=" --i:3.7">s</li>
-            <li class="title-name--title" style=" --i:4.0">a</li>
-            <li class="title-name--title" style=" --i:4.3">r</li>
-            <li class="title-name--title" style=" --i:4.6">i</li>
-          </ul>
-          <h1 class="title-name--container-sm">Zayidu Ansari</h1>
-          <h2><strong>🚀 Architecte Full-Stack | Fiori | AWS | Solutions Cloud-Native</strong></h2>
-          <p>
-            <strong>Moderniser l'Entreprise : SAP BTP • AWS • UX Intelligente</strong><br>
-            <strong>Architecte Full-Stack</strong> | Fiori • React • IA | <strong>Certifié SAP®</strong>
-          </p>
-
-          <p>
-            Lorsque je ne suis pas plongé dans le code ou occupé avec mes IDE, vous me trouverez
-            <em>en train d’explorer le monde, de repousser mes limites en CrossFit 🏋🏼🚴🏊🏼 ou de me perdre dans un
-              bon livre
-              📚.</em>
-          </p>
-          <!-- <p><strong>Merci d’être passé ici. Excellente journée à vous ! ✨</strong></p> -->
-
+        <nav aria-label="Sections">
+          <a href="#about">À propos</a>
+          <a href="#overallExperience">Compétences</a>
+          <a href="#work">Expérience</a>
+          <a href="#certification">Certifications</a>
+          <a href="#projects">Projets</a>
+          <a href="#education">Formation</a>
+          <a href="#contact">Contact</a>
+          <i class="ink"></i>
+        </nav>
+        <div class="tl">
+          <a class="ib" href="https://github.com/zayidu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"
+            ><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+              /></svg
+          ></a>
+          <a class="ib fr" id="lang" href="../" hreflang="en" lang="en" title="English version" aria-label="English version"
+            ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9.5" />
+                <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+                <path d="M2.5 12h19" />
+              </g></svg
+            >EN</a
+          >
+          <button
+            class="ib th"
+            type="button"
+            data-theme-toggle
+            hidden
+            aria-pressed="false"
+            aria-label="Mode sombre"
+            title="Mode sombre"
+            data-title-dark="Mode sombre"
+            data-title-day="Mode jour"
+          >
+            <svg class="mo" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path fill="currentColor" d="M20.7 14.6A9 9 0 0 1 9.4 3.3a9 9 0 1 0 11.3 11.3Z" /></svg
+            ><svg class="su" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+              />
+            </svg>
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- ***********************  EXPÉRIENCES GLOBALES  *********************** -->
-    <section id="overallExperience" class="overall-experience">
-      <div class="content-wrap">
-        <h2>Expérience Globale</h2>
-        <p>
-          Voir mon historique de travail complet sur
-          <a class="linkedin-btn" href="https://www.linkedin.com/in/zayidu/" target="_blank">LinkedIn</a>.
-        </p>
+    <main class="A">
+      <div class="in">
+        <i class="flow"></i>
 
-        <section class="job">
-          <div class="summary">
-            <p>Contributions clés :</p>
-            <ul>
-              <li>
-                Expertise en
-                <strong>SAP BTP/Fiori, CDS, RAP, ReactJS, Redux, NodeJS, Docker, SAP Ui5, Fiori Elements, JavaScript,
-                  Typescript</strong>, OData, Bootstrap, REST, Git.
-              </li>
-              <li>
-                Projets personnels avec
-                <strong>AWS Lambda, Amazon ECR, Amazon EventBridge, Amazon EventBridge Scheduler, Amazon CloudWatch
-                  Logs,
-                  AWS Systems Manager Parameter Store, Docker, Python, Git/GitHub, AWS CLI</strong>.
-              </li>
-              <li>
-                Travail sur les méthodologies <strong>DevOps - Agile</strong> et <strong>CI CD</strong> pour un
-                développement incrémental afin de livrer une meilleure application.
-              </li>
-              <li>
-                Développement d'applications web haute performance utilisant ReactJS, Redux,
-                <strong>React Hooks, React-Router</strong>, JavaScript.
-              </li>
-              <li>
-                Mise en œuvre de threads de service workers pour un chargement progressif et dynamique du contenu dans
-                une
-                mise en cache. Utilisation du réseau
-                avec retour au cache via
-                <strong>WorkBox, Synchronisation en arrière-plan, Support hors ligne/Caching, WebPush,
-                  MediaAPI</strong>.
-              </li>
-              <li>
-                Approche du <strong>Développement Piloté par les Tests (Test Rouge/Vert)</strong> pour développer des
-                applications React utilisant <strong>SonarQube, Jest et Enzyme.</strong>
-              </li>
-              <li>
-                Bonnes connaissances des <strong>pipelines CI/CD, Jenkins, promotion automatique vers les environnements
-                  SIT
-                  et UAT à partir des builds master PR</strong>.
-              </li>
-              <li>
-                Construction de composants personnalisés pour la bibliothèque UX composée d'Accordion, Filtres,
-                Dropdown,
-                Carousel, Button, Checkbox, Input, Icons.
-              </li>
-              <li>
-                Développement du code serveur Express pour toutes les transactions CRUD, gestion des tokens JWT et mise
-                en
-                œuvre d'intercepteurs pour intégrer des en-têtes personnalisés.
-              </li>
-              <li>
-                Maintien d'une expertise de haut niveau dans les stratégies de gestion d'état React, y compris Redux,
-                Redux
-                Persist.
-              </li>
-              <li>
-                Utilisation exclusive des React-Hooks pour gérer les processus du cycle de vie de l'application.
-              </li>
-              <li>
-                Utilisation efficace des éléments HTML natifs et des balises personnalisées.
-                Mise en œuvre du modèle de boîte CSS et stylisation des pages web en utilisant
-                <strong>CSS, systèmes de grille personnalisés, concepts de grid-area et
-                  flexbox</strong>
-                pour une application responsive fluide.
-              </li>
-              <li>
-                Expertise dans l'utilisation de
-                <strong>GitHub et BitBucket comme unités de contrôle de version et de suivi</strong>.
-              </li>
-              <li>
-                Bonne connaissance de la <strong>Programmation Fonctionnelle</strong>, de l'OOPS et du JavaScript
-                Vanilla.
-              </li>
-              <li>
-                Développement d'applications personnalisées en utilisant <strong>UI5</strong>,
-                JavaScript, JQuery et des cadres MVC sur SAP Web IDE.
-              </li>
-              <li>
-                Expérience en <strong>MongoDB, Firebase</strong> pour le stockage,
-                l'hébergement et l'authentification, , CADRE SAPUI5.
-              </li>
-              <li>
-                Possession de solides compétences analytiques, de résolution de problèmes, diplomatiques,
-                de communication et face aux clients.
-              </li>
-              <li>
-                Fourniture de formation ABAP de base aux nouveaux arrivants et formation des utilisateurs finaux en MM
-                aux
-                clients. Bonne expérience de travail sur
-                plusieurs projets, établissant une excellente communication et relation avec les clients. Création d'un
-                framework frontal entièrement personnalisé, incluant la conception UI/UX.
-              </li>
-            </ul>
-          </div>
-        </section>
-      </div>
-    </section>
-
-
-    <!-- ***********************  EXPÉRIENCE PROFESSIONNELLE  *********************** -->
-    <section id="work" class="work-experience">
-      <div class="content-wrap item-details divider">
-        <h2>Expérience Professionnelle</h2>
-        <p>
-          Voir mon historique de travail complet sur
-          <a href="https://www.linkedin.com/in/zayidu/" target="_blank">LinkedIn</a>.
-        </p>
-
-        <!-- Emploi - Eviden -->
-        <section class="job-item">
-          <div class="job-details">
-            <h3>
-              <a href="https://eviden.com/" target="_blank">Worldgrid (an Alten company) – ex-Eviden (Atos
-                Worldgrid)</a>
-            </h3>
-            <p>Ingénieur Logiciel Senior</p>
-          </div>
-          <div class="job-summary">
+        <!-- About -->
+        <section id="about" class="src">
+          <div class="plug"><img src="../images/me.webp" alt="Portrait de Zayidu Ansari" width="640" height="800" /></div>
+          <div>
+            <h1>
+              Zayidu <span class="nw">Ansari<i class="cur" aria-hidden="true"></i></span>
+            </h1>
+            <p class="role">Architecte full-stack SAP BTP, Fiori et AWS. Développeur React. Certifié SAP®.</p>
+            <p class="lead">
+              Je crée des applications, de la base de données à l’écran : ABAP, RAP et CDS côté SAP, React, TypeScript et JavaScript côté
+              web.
+            </p>
             <p>
-              <strong>Migration vers SAP BTP</strong>, garantissant une <em>intégration cloud fluide et une
-                modernisation</em>.
+              Quand je ne suis pas en train de coder ou d’optimiser des workflows, j’explore le monde, je repousse mes limites en CrossFit,
+              je me perds dans un livre, ou je suis quelque part entre la natation, le vélo et la course à pied.
             </p>
-            <p><strong>Principales contributions :</strong></p>
-            <ul>
-              <li>
-                Gestion du <strong>contrôle de version</strong> et des pipelines <strong>CI/CD</strong> avec <em>Git,
-                  Jenkins</em>,
-                et tests automatisés via <strong>Node Package Manager (NPM)</strong>.
-              </li>
-              <li>
-                Collaboration avec <strong>Enedis</strong>, gestion des <strong>Fiori Elements</strong> et
-                configuration du <strong>Fiori Launchpad</strong>.
-              </li>
-              <li>
-                Développement et exposition des <strong>vues CDS</strong> à Fiori,
-                avec des <em>extensions CDS personnalisées</em> pour des fonctionnalités avancées.
-              </li>
-              <li>
-                Travail sur la <strong>GED (Gestion Électronique de Documents)</strong> et configuration
-                dans le <strong>module Ventes</strong>.
-              </li>
-              <li>
-                Conception et développement d’<strong>applications Fiori sur mesure</strong>, adaptées aux besoins
-                métier.
-              </li>
-              <li>
-                Amélioration du <strong>module SAP GRC</strong>, personnalisation des applications
-                <strong>WebDynpro</strong>,
-                et intégration dans le <strong>Fiori Launchpad</strong>.
-              </li>
-            </ul>
           </div>
         </section>
 
-        <!-- Emploi - Emirates Group -->
-        <section class="job-item">
-          <div class="job-details">
-            <h3>
-              <a href="https://www.emirates.com/ae/english/" target="_blank">Emirates Group</a>
-            </h3>
-            <p>Ingénieur Logiciel Senior</p>
-          </div>
-          <div class="job-summary">
-            <p class="widget-description">
-              Développement d'un widget de calendrier pour mobile avec React, améliorant l'expérience et la
-              fonctionnalité
-              pour le client.
-              <a href="https://github.com/zayidu/portfolio/blob/master/DEMO/ABW/README.md" target="_blank"
-                class="widget-link">Widget de Réservation : DEMO</a>
-              <a id="project-live-btn" href="https://www.emirates.com/book/" target="_blank"><span
-                  class="noselect">Widget
-                  de Réservation</span>
-                <!-- <div id="circle"></div> -->
-              </a>
-            </p>
-            <p>Contributions clés :</p>
-            <ul>
-              <li>
-                Collaboration avec l'équipe UI/UX pour améliorer les applications existantes. <a
-                  href="https://www.emirates.com/uk/english/experience/dining/first-class/" target="_blank">Menu
-                  Numérique</a>
-              </li>
-              <li>
-                Création de pages web compatibles avec différents navigateurs et conformes à l'accessibilité, résultant
-                en
-                une haute performance et une meilleure expérience utilisateur.
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- Emploi - Elseco -->
-        <section class="job-item">
-          <div class="job-details">
-            <h3>
-              <a href="https://www.else.co/" target="_blank">Elseco Limited</a>
-            </h3>
-            <p>Développeur Full Stack</p>
-            <!-- <p>2020 - Présent</p> -->
-          </div>
-          <div class="job-summary">
-            <p>
-              Gestion, soutien et conception de frameworks frontaux pour optimiser les activités MGA.
-            </p>
-            <p>Contributions clés :</p>
-            <ul>
-              <li>
-                Responsabilité de l'établissement des standards de code pour le développement frontal.
-              </li>
-              <li>
-                Création d'un framework frontal entièrement personnalisé, incluant la conception UI/UX.
-              </li>
-              <li>
-                Création de prototypes se concentrant sur Ui5, HTML, CSS, JavaScript, jQuery et la conception web
-                réactive.
-              </li>
-              <li>
-                Travail avec des API Rest tierces et leur intégration avec HANA XS.
-              </li>
-              <li>Standardisation de l'architecture et du design du site.</li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- Emploi -->
-        <section class="job-item">
-          <div class="job-details">
-            <h3>
-              <a href="https://www.lntinfotech.com/" target="_blank">Larsen & Toubro Infotech (LTI)</a>
-            </h3>
-            <p>Ingénieur Logiciel</p>
-            <!-- <p>2015 - 2019</p> -->
-            <h3>
-              <a href="https://www.bcone.com/" target="_blank">Bristlecone - Mahindra & Mahindra Ltd</a>
-            </h3>
-            <p>Développeur Senior</p>
-            <!-- <p>2019</p> -->
-
-            <div class="job-details">
-              <h3>
-                <a href="https://www.sulzer.com" target="_blank">Sulzer Tech, Lorhan IT</a>
-              </h3>
-              <p>Consultant Technique Senior</p>
-              <!-- <p>2019</p> -->
+        <!-- Skills -->
+        <section id="overallExperience">
+          <h2>Compétences</h2>
+          <div class="chips">
+            <div class="chip">
+              <h3>Front-end React</h3>
+              <p>React, Hooks, Redux, React Router, TypeScript, JavaScript, Workbox, Jest, Enzyme</p>
             </div>
-            <h3>
-              <a href="https://inkitsolutions.com.au/" target="_blank">INK IT Solutions, UAE</a>
-            </h3>
-            <p>Consultant Technique Senior</p>
-            <!-- <p>2019</p> -->
+            <div class="chip">
+              <h3>Front-end SAP</h3>
+              <p>SAP Fiori, Fiori Elements, SAPUI5, Fiori Launchpad</p>
+            </div>
+            <div class="chip">
+              <h3>Services</h3>
+              <p>Node.js, Express, REST, OData, JWT</p>
+            </div>
+            <div class="chip">
+              <h3>Back-end SAP</h3>
+              <p>ABAP, RAP, vues CDS (view entities), services OData</p>
+            </div>
+            <div class="chip">
+              <h3>Données</h3>
+              <p>SAP HANA, MongoDB, Firebase</p>
+            </div>
+            <div class="chip">
+              <h3>Cloud et livraison</h3>
+              <p>SAP BTP, AWS, Docker, Python, Git, Jenkins, CI/CD, SonarQube</p>
+            </div>
           </div>
-          <div class="job-summary">
-            <p>
-              Leadership du développement frontal pour le logiciel interne Pharmacy Optimization software(POS) et pour
-              les
-              formulaires de consentement interactifs.
-            </p>
+        </section>
 
-            <p>Contributions clés :</p>
-            <p>
-              Fourniture de divers services back-end liés à SAP, du travail de développement à leurs clients comme
-              Johnson
-              Controls Inc., la Marine Indienne, L&T Finance, Colgate & L&T Hydrocarbon.
-            </p>
-            <p>
-              Formation en salle de classe pour les nouveaux arrivants, se concentrant sur les motifs de conception et
-              les
-              algorithmes dans l'environnement d'apprentissage ABAP.
-            </p>
-            <p>
-              Apport d'une valeur incroyable dans la sélection, la mise en œuvre, le soutien de modules SAP P2P
-              spécifiques,
-              compétences en conseil, connaissance des affaires, et expertise en solutions SAP pour intégrer
-              efficacement la
-              technologie SAP dans l'environnement commercial du client afin d'atteindre les résultats commerciaux
-              attendus.
-            </p>
+        <!-- Experience -->
+        <section id="work">
+          <h2>Expérience</h2>
+          <p class="hint">Fermez un interrupteur pour alimenter un poste.</p>
+          <details class="job" open>
+            <summary>
+              <svg width="86" height="30" viewBox="0 0 86 30" aria-hidden="true">
+                <path d="M0 20h20M66 20h20" />
+                <path class="arm" d="M24 20h40" />
+                <circle cx="22" cy="20" r="3" />
+                <circle cx="65" cy="20" r="3" />
+              </svg>
+              <div>
+                <h3>Worldgrid (Alten), ex-Eviden / Atos</h3>
+                <span>Ingénieur logiciel senior</span>
+              </div>
+              <i class="led"></i>
+            </summary>
+            <div>
+              <ul class="dots">
+                <li>Migration vers SAP BTP, avec intégration cloud et modernisation.</li>
+                <li>Vues CDS et extensions CDS personnalisées, exposées à Fiori.</li>
+                <li>Applications Fiori sur mesure ; configuration de Fiori Elements et du Launchpad avec Enedis.</li>
+                <li>Évolutions de SAP GRC et applications Web Dynpro dans le Fiori Launchpad.</li>
+                <li>Gestion électronique de documents (GED) dans le module Ventes.</li>
+                <li>Pipelines CI/CD et tests automatisés avec Git, Jenkins et npm.</li>
+              </ul>
+              <p class="lk"><a href="https://eviden.com/" target="_blank" rel="noopener">Site de l’entreprise</a></p>
+            </div>
+          </details>
+          <details class="job">
+            <summary>
+              <svg width="86" height="30" viewBox="0 0 86 30" aria-hidden="true">
+                <path d="M0 20h20M66 20h20" />
+                <path class="arm" d="M24 20h40" />
+                <circle cx="22" cy="20" r="3" />
+                <circle cx="65" cy="20" r="3" />
+              </svg>
+              <div>
+                <h3>Emirates Group</h3>
+                <span>Ingénieur logiciel senior</span>
+              </div>
+              <i class="led"></i>
+            </summary>
+            <div>
+              <ul class="dots">
+                <li>Widget de calendrier mobile pour la réservation de vols, développé en React.</li>
+                <li>Amélioration d’applications existantes avec l’équipe UI/UX, comme le menu numérique.</li>
+                <li>Pages web accessibles, performantes et compatibles avec tous les navigateurs.</li>
+              </ul>
+              <p class="lk">
+                <a href="https://github.com/zayidu/portfolio/blob/master/DEMO/ABW/README.md" target="_blank" rel="noopener"
+                  >Démo du widget de réservation</a
+                >
+                <a href="https://www.emirates.com/uk/english/experience/dining/first-class/" target="_blank" rel="noopener"
+                  >Menu numérique</a
+                >
+                <a href="https://www.emirates.com/ae/english/" target="_blank" rel="noopener">Site de l’entreprise</a>
+              </p>
+            </div>
+          </details>
+          <details class="job">
+            <summary>
+              <svg width="86" height="30" viewBox="0 0 86 30" aria-hidden="true">
+                <path d="M0 20h20M66 20h20" />
+                <path class="arm" d="M24 20h40" />
+                <circle cx="22" cy="20" r="3" />
+                <circle cx="65" cy="20" r="3" />
+              </svg>
+              <div>
+                <h3>Elseco Limited</h3>
+                <span>Développeur full-stack</span>
+              </div>
+              <i class="led"></i>
+            </summary>
+            <div>
+              <ul class="dots">
+                <li>Définition des standards de code pour le développement front-end.</li>
+                <li>Framework front-end entièrement personnalisé, design UI/UX compris.</li>
+                <li>Prototypes avec UI5, HTML, CSS, JavaScript et jQuery.</li>
+                <li>API REST tierces intégrées à HANA XS.</li>
+              </ul>
+              <p class="lk"><a href="https://www.else.co/" target="_blank" rel="noopener">Site de l’entreprise</a></p>
+            </div>
+          </details>
+          <details class="job">
+            <summary>
+              <svg width="86" height="30" viewBox="0 0 86 30" aria-hidden="true">
+                <path d="M0 20h20M66 20h20" />
+                <path class="arm" d="M24 20h40" />
+                <circle cx="22" cy="20" r="3" />
+                <circle cx="65" cy="20" r="3" />
+              </svg>
+              <div>
+                <h3>Premiers postes SAP</h3>
+                <span>LTI, Bristlecone, Sulzer, INK IT Solutions</span>
+              </div>
+              <i class="led"></i>
+            </summary>
+            <div>
+              <ul class="dots">
+                <li>
+                  Encadrement de trois développeurs ABAP juniors pour la mise en place de la GST (équivalent de la TVA) chez L&amp;T
+                  Finance.
+                </li>
+                <li>Champs GST ajoutés à FBL3N avec un Business Transaction Event, et notes SAP appliquées avec SNOTE.</li>
+                <li>Responsable du front-end d’un logiciel interne de pharmacie et de formulaires de consentement interactifs.</li>
+                <li>Services OData pour les notifications QM et PM.</li>
+                <li>Procure-to-pay, et migration en deux étapes de EHP 7 vers EHP 8.</li>
+                <li>Rapports, user exits, BAdIs, ALV, SAPscript et Web Dynpro.</li>
+                <li>Processus de nomenclature (BOM) avec SolidWorks, Revit et IDocs.</li>
+                <li>Formation en salle aux design patterns et aux algorithmes ABAP.</li>
+              </ul>
+              <p class="lk">
+                <a href="https://www.linkedin.com/in/zayidu/" target="_blank" rel="noopener">Parcours complet sur LinkedIn</a>
+              </p>
+            </div>
+          </details>
+        </section>
 
-            <p>
-              Participation à diverses phases du projet comme la collecte des exigences, le Processus de Migration en 2
-              Étapes, l'étude de faisabilité après la migration de EHP 7 à EHP 8, les tests unitaires, les tests
-              d'intégration de bout en bout pour divers cycles d'approvisionnement, les processus procure-to-pay (P2P)
-              pour
-              la Demande d'Achat, le Bon de Commande, la Sous-traitance, les Ordres de Transport de Stock, les
-              Transferts de
-              Stock, la Consignation, la Réception des Marchandises.
-            </p>
-            <p>
-              Modifications sur les rapports ABAP et améliorations, User-Exits, BADI’s, rapport ALV, Programmation de
-              Module
-              pour la Régularisation des Pertes dans l'Entrepôt. Développement d'une Application Web Dynpro pour le
-              Système
-              de Gestion des Fournisseurs.
-            </p>
-            <h3><strong>L&T Finance – Implémentation de la GST (Goods and Services Tax) - (Client de LTI)</strong></h3>
-            <h4><em>Développeur ABAP – Chef d’équipe</em></h4>
-            <ul>
-              <li><strong>Encadrement</strong> d'une équipe de trois développeurs juniors, assignation des tâches et
-                accompagnement
-                en ABAP.</li>
-              <li>Implémentation de <strong>notes SAP via SNOTE</strong>, correction des problèmes liés aux notes
-                standards.</li>
-              <li>Développement d’un <strong>BTE (Business Transaction Event)</strong> pour intégrer <em>les champs
-                  relatifs à la
-                  GST</em> dans <strong>FBL3N</strong>.</li>
-              <li><em>GST (Taxe sur les Biens et Services, équivalent de la TVA dans certains pays).</em></li>
-            </ul>
-            <p>
-              Gestion de tout le traitement automatique des données de conception, processus ZBOM-Bill of Materials et
-              ses
-              intégrations avec SolidWorks, Revit.
-            </p>
-            <ul>
-              <li>
-                Refonte du processus ZBOM et standardisation du contenu et de la livraison.
-                <ul>
-                  <li>
-                    Automatisation des données saisies par l'utilisateur depuis un outil tiers vers SAP avec IDOCS.
-                  </li>
-                  <li>
-                    Création d'écrans interactifs pour un flux de travail de données de vente cohérent.
-                  </li>
-                  <li>
-                    Développement de formulaires interactifs pour afficher les données de vente.
-                  </li>
+        <!-- Certifications -->
+        <section id="certification">
+          <h2>Certifications</h2>
+          <ul class="tp">
+            <li>
+              <h3>ABAP for SAP HANA 2.0</h3>
+              <p class="mono">Specialist, E_HANAAW_14</p>
+              <a href="https://www.credly.com/badges/77622d56-6b4f-40b6-8905-dd4369d0b633" target="_blank" rel="noopener"
+                >Vérifier le badge</a
+              >
+            </li>
+            <li>
+              <h3>SAP Fiori Application Developer</h3>
+              <p class="mono">Associate, C_FIORDEV_20</p>
+              <a href="https://www.credly.com/badges/c3770665-c528-4952-b870-1e14172f7ef3" target="_blank" rel="noopener"
+                >Vérifier le badge</a
+              >
+            </li>
+            <li>
+              <h3>SAP Cloud Platform, Enterprise Extensions</h3>
+              <p class="mono">Associate</p>
+              <a href="https://www.credly.com/badges/6a50fb74-3423-44e0-b23a-d1a6c15ff10b" target="_blank" rel="noopener"
+                >Vérifier le badge</a
+              >
+            </li>
+          </ul>
+        </section>
+
+        <!-- French, DELF B2 -->
+        <section id="certification-b2">
+          <h2>Français</h2>
+          <div class="cable">
+            <div class="wires"><i></i><i></i><i></i></div>
+            <div>
+              <h3 lang="fr">Diplôme DELF B2</h3>
+              <p>Ministère français de l’Éducation nationale, Alliance française, Paris</p>
+              <img
+                loading="lazy"
+                src="../images/delf-b2.webp"
+                width="1280"
+                height="892"
+                alt="Diplôme DELF B2 de Zayidu Ansari, informations personnelles masquées"
+              />
+              <p class="more">
+                <a href="https://www.alliancefr.org/en/course/product/examen-delf-b2-940" target="_blank" rel="noopener"
+                  >En savoir plus sur ce diplôme</a
+                >
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+          <h2>Projets</h2>
+          <p class="hint">Un voyant vert signifie que la démo est en ligne.</p>
+          <ul class="pj">
+            <li>
+              <img
+                loading="lazy"
+                src="../images/projects/strava.webp"
+                width="960"
+                height="540"
+                alt="Capture d’écran : Automatisation Strava sur AWS"
+              />
+              <div class="bd">
+                <h3>Automatisation Strava sur AWS</h3>
+                <p>
+                  Collecte mes activités Strava, conserve des sauvegardes structurées, rédige des bilans de performance et publie ma
+                  progression automatiquement.
+                </p>
+                <ul class="tg">
+                  <li>AWS</li>
+                  <li>Lambda</li>
+                  <li>EventBridge</li>
+                  <li>Docker</li>
+                  <li>Git</li>
                 </ul>
-              </li>
-
+                <div class="ft"><i class="led"></i><span>Projet personnel</span></div>
+              </div>
+            </li>
+            <li>
+              <img
+                loading="lazy"
+                src="../images/projects/yt.webp"
+                width="960"
+                height="540"
+                alt="Capture d’écran : Automatisation YouTube sur AWS"
+              />
+              <div class="bd">
+                <h3>Automatisation YouTube sur AWS</h3>
+                <p>
+                  Workflow serverless pour le traitement planifié de contenus et le suivi des publications, avec un coût minimal au repos.
+                </p>
+                <ul class="tg">
+                  <li>AWS</li>
+                  <li>Lambda</li>
+                  <li>ECR</li>
+                  <li>EventBridge</li>
+                  <li>CloudWatch</li>
+                </ul>
+                <div class="ft"><i class="led"></i><span>Projet personnel</span></div>
+              </div>
+            </li>
+            <li>
+              <img loading="lazy" src="../images/projects/google.webp" width="960" height="540" alt="Capture d’écran : Clone de Google" />
+              <div class="bd">
+                <h3>Clone de Google</h3>
+                <p>Clone de Google avec mes propres hooks, similaires aux hooks standards de React.</p>
+                <ul class="tg">
+                  <li>React</li>
+                  <li>Router DOM</li>
+                  <li>Firebase</li>
+                </ul>
+                <div class="ft">
+                  <i class="led on"></i
+                  ><a href="https://clone-zayidu.web.app/" target="_blank" rel="noopener" aria-label="Voir la démo : Clone de Google"
+                    >Voir la démo</a
+                  >
+                </div>
+              </div>
+            </li>
+            <li>
+              <img loading="lazy" src="../images/projects/youtube.webp" width="960" height="540" alt="Capture d’écran : Clone de YouTube" />
+              <div class="bd">
+                <h3>Clone de YouTube</h3>
+                <p>Clone de YouTube hébergé sur Firebase.</p>
+                <ul class="tg">
+                  <li>React</li>
+                  <li>JavaScript</li>
+                  <li>CSS</li>
+                  <li>Firebase</li>
+                </ul>
+                <div class="ft">
+                  <i class="led on"></i
+                  ><a
+                    href="https://zclone-12c6a.firebaseapp.com/"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Voir la démo : Clone de YouTube"
+                    >Voir la démo</a
+                  >
+                </div>
+              </div>
+            </li>
+            <li>
+              <img loading="lazy" src="../images/projects/nba.webp" width="960" height="540" alt="Capture d’écran : Application NBA" />
+              <div class="bd">
+                <h3>Application NBA</h3>
+                <p>Application mobile avec les dernières actualités de la NBA. Idéale en largeur mobile.</p>
+                <ul class="tg">
+                  <li>React</li>
+                  <li>Redux</li>
+                  <li>Firebase</li>
+                </ul>
+                <div class="ft">
+                  <i class="led on"></i
+                  ><a
+                    href="https://nba-full-stack-59c4b.web.app/"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Voir la démo : Application NBA"
+                    >Voir la démo</a
+                  >
+                </div>
+              </div>
+            </li>
+          </ul>
+          <details class="old">
+            <summary>
+              <span class="sh">Voir les projets plus anciens (4)</span><span class="hd">Masquer les projets plus anciens</span>
+            </summary>
+            <ul class="pj">
               <li>
-                Modifications sur les rapports ABAP et améliorations, User-Exits, BADI’s, rapport ALV, Programmation de
-                Module, SAP Scripts.
+                <img
+                  loading="lazy"
+                  src="../images/projects/netflix.webp"
+                  width="960"
+                  height="540"
+                  alt="Capture d’écran : Clone de Netflix"
+                />
+                <div class="bd">
+                  <h3>Clone de Netflix</h3>
+                  <p>Clone de Netflix avec des composants stylisés réutilisables et une recherche intégrée.</p>
+                  <ul class="tg">
+                    <li>React</li>
+                    <li>Router DOM</li>
+                    <li>Styled Components</li>
+                    <li>Fuse.js</li>
+                    <li>Firebase</li>
+                  </ul>
+                  <div class="ft"><i class="led"></i><span>Démo hors ligne</span></div>
+                </div>
+              </li>
+              <li>
+                <img
+                  loading="lazy"
+                  src="../images/projects/insta.webp"
+                  width="960"
+                  height="540"
+                  alt="Capture d’écran : Clone d’Instagram"
+                />
+                <div class="bd">
+                  <h3>Clone d’Instagram</h3>
+                  <p>Clone fonctionnel d’Instagram avec connexion, e-mails de bienvenue et de mot de passe, et stockage d’images.</p>
+                  <ul class="tg">
+                    <li>React</li>
+                    <li>Redux</li>
+                    <li>MongoDB</li>
+                    <li>Cloudinary</li>
+                    <li>SendGrid</li>
+                    <li>bcrypt.js</li>
+                  </ul>
+                  <div class="ft"><i class="led"></i><span>Démo hors ligne</span></div>
+                </div>
+              </li>
+              <li>
+                <img loading="lazy" src="../images/projects/zdev.webp" width="960" height="540" alt="Capture d’écran : zDevConnector" />
+                <div class="bd">
+                  <h3>zDevConnector</h3>
+                  <p>Réseau où les développeurs échangent sur l’actualité du logiciel.</p>
+                  <ul class="tg">
+                    <li>React</li>
+                    <li>Redux</li>
+                    <li>MongoDB</li>
+                    <li>bcrypt.js</li>
+                  </ul>
+                  <div class="ft"><i class="led"></i><span>Démo hors ligne</span></div>
+                </div>
+              </li>
+              <li>
+                <img loading="lazy" src="../images/projects/book.webp" width="960" height="540" alt="Capture d’écran : Bookaholic" />
+                <div class="bd">
+                  <h3>Bookaholic</h3>
+                  <p>Application mobile pour les amateurs de livres, pour lire et publier des critiques.</p>
+                  <ul class="tg">
+                    <li>React</li>
+                    <li>Redux</li>
+                    <li>MongoDB</li>
+                  </ul>
+                  <div class="ft"><i class="led"></i><span>Démo hors ligne</span></div>
+                </div>
               </li>
             </ul>
-            <p>
-              Configuration et développement de services OData pour le Processus de Notification QM et PM impliquant des
-              concepts avancés comme les Associations, Navigations, Redéfinition des Méthodes Deep et Expand d'Entités;
-              en
-              se concentrant en même temps sur le temps de réponse plus élevé et la performance des services.
-            </p>
-            <p>Cartographie de l'interface utilisateur frontale avec l'ensemble entité/entité du service ODATA.</p>
-          </div>
-        </section>
-    </section>
-
-    <!-- ******************  CERTIFICATIONS ****************** -->
-    <section id="certification" class="certification">
-      <div class="content-wrap item-details">
-        <h2>Certification</h2>
-
-        <!-- Certification 1 -->
-        <section class="certification-item">
-          <h3>
-            SAP Certified Development Associate - SAP Cloud Platform -
-            Enterprise Extensions
-          </h3>
-          <p>Délivré par : SAP</p>
-          <a class="btn" href="https://www.credly.com/badges/6a50fb74-3423-44e0-b23a-d1a6c15ff10b"
-            target="_blank">Vérifier mon badge SAP Cloud Platform</a>
-          <p class="hide-m">
-            L'examen de certification "SAP Certified Development Associate - SAP Cloud Platform:
-            Enterprise Extensions" valide que le candidat possède les connaissances fondamentales et essentielles
-            requises
-            pour le profil SAP Cloud Platform et ses extensions d'entreprise. Cette certification prouve que le
-            candidat a
-            une compréhension globale et des compétences techniques approfondies pour participer en tant que membre
-            d'une
-            équipe de projet dans un rôle encadré.
-          </p>
-        </section>
-
-        <!-- Certification 2 -->
-        <section class="certification-item">
-          <h3>
-            SAP Certified Development Associate - SAP Fiori Application
-            Developer
-          </h3>
-          <p>Délivré par : SAP</p>
-          <a class="btn"
-            href="https://www.credly.com/badges/c3770665-c528-4952-b870-1e14172f7ef3/"
-            target="_blank">Vérifier mon badge SAP Fiori</a>
-          <p class="hide-m">
-            L'examen de certification "SAP Certified Development Associate - SAP Fiori Application
-            Developer" 'C_FIORDEV_20' vérifie que le candidat possède les connaissances requises dans le domaine du
-            développement d'applications SAP Fiori tel qu'il se rapporte au profil de consultant développeur. Cette
-            certification se fonde sur les connaissances de base acquises par un développeur lors de formations
-            officielles
-            SAP et de préférence affinées par une expérience pratique au sein d'une équipe de développement
-            d'applications
-            SAP Fiori dans un rôle encadré.
-          </p>
-        </section>
-
-        <!-- Certification 3 -->
-        <section class="certification-item">
-          <h3>
-            SAP Certified Development Specialist - ABAP for SAP HANA 2.0
-          </h3>
-          <p>Délivré par : SAP</p>
-          <a class="btn" href="https://www.credly.com/badges/77622d56-6b4f-40b6-8905-dd4369d0b633"
-            target="_blank">Vérifier mon badge ABAP pour SAP HANA 2.0</a>
-          <p class="hide-m">
-            L'examen de certification "SAP Certified Development Specialist - ABAP for SAP HANA 2.0"
-            E_HANAAW_14 vérifie que le candidat possède les connaissances en programmation ABAP pour SAP HANA
-            requises pour
-            le profil de consultant en développement ABAP SAP. Ce certificat se base à la fois sur les connaissances
-            de base
-            acquises dans les formations et documentations liées à ABAP pour HANA, ainsi que sur l'expérience
-            pratique
-            acquise en tant que membre d'une équipe SAP HANA, où le candidat appliquerait ces connaissances de
-            manière
-            pratique dans des projets.
-          </p>
-        </section>
-      </div>
-    </section>
-
-
-    <!-- ******************  CERTIFICATION DELF B2 ****************** -->
-    <section id="certification-b2" class="flag">
-      <div class="content-wrap item-details delf-b2">
-        <div class="delf-b2-content">
-          <h2>Diplôme DELF B2</h2>
-          <!-- Certification DELF B2 -->
-          <section class="certification-item-b2">
-            <p class="certification-item-b2">Délivré par : <strong>Ministère français de l'Éducation Nationale -
-                Alliance
-                Française, Paris</strong></p>
-            <a class="btn-b2"
-              href="https://www.alliancefr.org/en/course/product/examen-delf-b2-940#:~:text=Le%20DELF%20B2%20est%20un,les%20domaines%20personnel%20et%20professionnel."
-              target="_blank">Plus d'infos</a>
-            <p class="certification-item-b2">
-              Le DELF B2 est un diplôme délivré par le Ministère français de l'Éducation Nationale qui certifie les
-              compétences en français au niveau B2.
-            </p>
-            <h3>
-              Niveau : B2 à B2
-            </h3>
-          </section>
-        </div>
-        <div class="delf-b2-content-img">
-          <img class="delf-b2-content-img" src="../images/DELF_B2_CERT.jpeg?v=2" alt="Certificat Diplôme DELF B2">
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ********************  PROJETS / PORTFOLIO  ********************* -->
-    <section id="projects" class="projects">
-      <div class="content-wrap divider">
-        <h2>Projets sélectionnés</h2>
-        <p>
-          Consultez les projets sélectionnés ci-dessous. Plus d'informations peuvent être trouvées sur
-          <br class="hide-desktop" />
-          <a class="btn" href="https://github.com/zayidu" target="_blank">Github.com</a>
-        </p>
-        <!-- Projet 9 -->
-        <section class="project-item">
-          <div>
-            <img src="../images/project-strava-auto.jpg" alt="Automatisation Strava sur AWS" />
-          </div>
-          <div>
-            <h3 class="project-title-with-logo"><img class="project-title-logo" src="../icons/aws-logo.png"
-                alt="AWS" />Automatisation Strava sur AWS</h3>
-            <p>
-              Conçu un workflow personnel d'analytics et de publication Strava sur AWS pour collecter des données
-              d'activité, conserver des sauvegardes structurées, générer des synthèses de performance et publier
-              automatiquement des instantanés de progression. La plateforme s'appuie sur AWS Lambda, un déploiement
-              conteneurisé, EventBridge Scheduler et une synchronisation versionnée par Git pour un dispositif léger et
-              simple à maintenir.
-            </p>
+          </details>
+          <div id="flow">
+            <h3>Comment je relie SAP et React</h3>
+            <div class="fs">
+              <div class="rail">
+                <i class="run"></i>
+                <button type="button" aria-pressed="false" data-text="Une vue CDS lit les projets dans SAP HANA."><i></i>CDS</button>
+                <button type="button" aria-pressed="false" data-text="Un service les met à disposition des applications web via OData.">
+                  <i></i>Service
+                </button>
+                <button type="button" aria-pressed="false" data-text="JavaScript charge les données dans le navigateur."><i></i>JS</button>
+                <button type="button" aria-pressed="false" data-text="TypeScript repère les erreurs pendant le développement.">
+                  <i></i>TS
+                </button>
+                <button type="button" aria-pressed="true" data-text="React affiche la liste au visiteur."><i></i>React</button>
+              </div>
+              <p class="ex">React affiche la liste au visiteur.</p>
+              <div class="ed">
+                <div class="cs">
+                  <pre tabindex="0"><span class="k">define</span> <span class="k">view</span> <span class="k">entity</span> ZC_Project
+  <span class="k">as</span> <span class="k">select</span> <span class="k">from</span> zproject
+{ <span class="k">key</span> id <span class="k">as</span> Id, title <span class="k">as</span> Title }</pre>
+                  <pre tabindex="0"><span class="k">define</span> <span class="k">service</span> ZUI_PROJECTS {
+  <span class="k">expose</span> ZC_Project <span class="k">as</span> Projects;
+}</pre>
+                  <pre tabindex="0"><span class="k">const</span> res = <span class="k">await</span> fetch(url);
+<span class="k">const</span> { value } = <span class="k">await</span> res.json();</pre>
+                  <pre tabindex="0"><span class="k">interface</span> Project {
+  Id: string;
+  Title: string;
+}</pre>
+                  <pre tabindex="0" class="on">{projects.map((p) =&gt; (
+  &lt;<span class="n">li</span> key={p.Id}&gt;{p.Title}&lt;/<span class="n">li</span>&gt;
+))}</pre>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <!-- Projet 8 -->
-        <section class="project-item">
-          <div>
-            <img src="../images/project-yt-auto.jpg" alt="Automatisation YouTube sur AWS" />
-          </div>
-          <div>
-            <h3 class="project-title-with-logo"><img class="project-title-logo" src="../icons/aws-logo.png"
-                alt="AWS" />Automatisation YouTube sur AWS</h3>
-            <p>
-              Conçu et déployé un workflow d'automatisation YouTube serverless sur AWS pour des traitements planifiés
-              liés au contenu et au suivi de publications, avec un coût d'inactivité réduit. La plateforme utilise AWS
-              Lambda, Amazon ECR, EventBridge, CloudWatch et une synchronisation versionnée par Git pour exécuter des
-              pipelines récurrents, conserver les sorties générées et garder l'exploitation simple, reproductible et
-              facile à maintenir.
-            </p>
-          </div>
-        </section>
-
-        <!-- Projet 7 -->
-        <section class="project-item">
-          <div>
-            <img src="../images/project-netflix-1-thumbnail.png" alt="Clone de Netflix - Développé par Zayidu" />
-          </div>
-          <div>
-            <h3>Clone de Netflix</h3>
-            <p>
-              Développé un clone de Netflix utilisant React, Router DOM, et hébergé sur Firebase de Google. Utilisation
-              de
-              Styled Components pour la conception et la réutilisation de divers composants. Fuse.js pour la recherche
-              dans
-              l'application.
-            </p>
-            <a class="btn" href="https://netflix-zayidu.web.app/" target="_blank">Voir Mon Clone de Netflix</a>
-          </div>
-        </section>
-
-        <!-- Projet 6 -->
-        <section class="project-item">
-          <div>
-            <img src="../images/project-google-zclone-thumbnail.jpg" alt="Clone de Google - Développé par Zayidu" />
-          </div>
-          <div>
-            <h3>Clone de Google</h3>
-            <p>
-              Développé un clone de Google utilisant React, Router DOM, et hébergé sur Firebase de Google. Dans cette
-              application, j'ai construit mes propres Hooks personnalisés similaires aux hooks standards de React.
-              Vérifiez-les avec le lien ci-dessous.
-            </p>
-            <a class="btn" href="https://clone-zayidu.web.app/" target="_blank">Voir Mon Clone de Google</a>
-          </div>
-        </section>
-        <!-- Projet 5 -->
-        <section class="project-item">
-          <div>
-            <img src="../images/project-youtube-zclone-thumbnail.jpg" alt="Clone de YouTube - Développé par Zayidu" />
-          </div>
-          <div>
-            <h3>Clone de YouTube</h3>
-            <p>
-              Développé un clone de YouTube utilisant ReactJS, React DOM, HTML, JavaScript, CSS et hébergé sur Firebase
-              de
-              Google. Vérifiez-les avec le lien ci-dessous.
-            </p>
-            <a class="btn" href="https://zclone-12c6a.firebaseapp.com/" target="_blank">Voir Mon Clone de YouTube</a>
-          </div>
-        </section>
-
-        <!-- Projet 1 -->
-        <section class="project-item">
-          <div>
-            <img onclick="onOpenInsta()" src="../images/project-instagram-thumbnail.jpg"
-              alt="Clone d'Instagram - Développé par Zayidu" />
-          </div>
-          <div>
-            <h3>Clone d'Instagram</h3>
-            <p>
-              Développé un clone entièrement fonctionnel d'Instagram à mon style en utilisant ReactJS, Redux, HTML,
-              JavaScript, CSS. NodeMailer et SendGrid ont été utilisés pour les fonctionnalités de mot de passe oublié
-              et de
-              courrier de bienvenue, Cloudinary pour sauvegarder les images, MongoDB pour stocker les informations de
-              connexion des nouveaux utilisateurs et Bcrypt.js pour le chiffrement et le déchiffrement. Vérifiez-les
-              avec le
-              lien ci-dessous.
-            </p>
-            <a class="btn" href="https://instaclonezayidu.herokuapp.com/" target="_blank">Voir Mon Clone d'Instagram</a>
-          </div>
-        </section>
-
-        <!-- Projet 2 -->
-        <section class="project-item">
-          <img onclick="onOpenzDevConnector()" src="../images/project-zdevconnector-thumbnail.jpg"
-            alt="zDevConnector - Développé par Zayidu" />
-          <h3>zDevConnector</h3>
-          <p>
-            Développé un réseau de développeurs en utilisant ReactJS, Redux, HTML, JavaScript, CSS. L'objectif était de
-            construire une plateforme web pour avoir des discussions sur les sujets en cours dans le monde du
-            développement
-            logiciel. Utilisé MongoDB pour stocker les informations de connexion des nouveaux utilisateurs et la
-            bibliothèque Bcrypt.js pour l'authentification. Déployé l'application sur le PaaS ouvert ‘Heroku’.
-          </p>
-          <a class="btn" href="https://powerful-brook-38361.herokuapp.com/" target="_blank">Voir zDevConnector</a>
-        </section>
-
-        <!-- Projet 3 -->
-        <section class="project-item">
-          <img onclick="onOpenNBA()" src="../images/project-nba-thumbnail.jpg"
-            alt="Application NBA - Développée par Zayidu" />
-          <h3>Application NBA</h3>
-          <p>
-            Développé une application mobile pour les fans de la NBA en utilisant ReactJS, Redux, HTML, JavaScript, CSS.
-            L'objectif était de construire une application mobile pour voir les dernières actualités sur le sport NBA.
-            Utilisé Firebase pour stocker les informations de connexion des nouveaux utilisateurs et utilisé les
-            services de
-            stockage et de base de données dans Firebase pour les informations sur les actualités. Déployé et hébergé
-            l'application sur le PaaS ouvert Firebase de Google. Je vous recommande de la vérifier avec le lien donné et
-            de
-            passer en vue mobile en utilisant les outils de développement du navigateur si vous ouvrez l'application
-            depuis
-            un appareil de bureau.
-          </p>
-          <a class="btn" href="https://nba-full-stack-59c4b.web.app/" target="_blank">Voir l'App</a>
-        </section>
-
-        <!-- Projet 4 -->
-        <section class="project-item">
-          <img onclick="onOpenBookaholic()" src="../images/project-bookaholic-thumbnail.jpg"
-            alt="Bookaholic - Développé par Zayidu" />
-          <h3>Bookaholic</h3>
-          <p>
-            Bookaholic est une application mobile pour les amateurs de livres où ils peuvent examiner et voir leurs
-            critiques de livres préférées. Développée en utilisant ReactJS, Redux, HTML, JavaScript, CSS. L'objectif
-            était
-            de construire une application mobile pour voir les critiques de livres en public et de publier des critiques
-            uniquement si vous êtes enregistré par l'administrateur. Utilisé le serveur communautaire MongoLab pour
-            stocker
-            les informations utilisateur. Déployé et hébergé l'application sur le PaaS ouvert Heroku. Je vous recommande
-            de
-            la vérifier avec le lien donné et de passer en vue mobile en utilisant les outils de développement si vous
-            l'ouvrez sur un appareil de bureau.
-          </p>
-          <a class="btn" href="https://fierce-brook-03104.herokuapp.com/" target="_blank">Voir l'App</a>
-        </section>
-      </div>
-    </section>
-
-
-    <!-- ******************  ÉDUCATION *********************** -->
-    <section id="education" class="education">
-      <div class="content-wrap item-details">
-        <h2>Éducation</h2>
-
-        <!-- Éducation 1 -->
-        <section class="education-item">
-          <h3>Un diplôme (Université) - Université de Pondichéry, SMVEC, Inde</h3>
-          <p>
-            Licence en Technologie du Génie Électrique et Électronique
-            au Collège d'Ingénierie Sri Manakula Vinayagar, Puduchéry.
-          </p>
-          <p>2011-2015. Diplôme obtenu avec Mention Très Bien et une moyenne de 7.9/10.</p>
-        </section>
-
-        <!-- Éducation 2 -->
-        <section class="education-item">
-          <h3>HSC (Baccalauréat) - École Secondaire Supérieure Amalorpavam, Puduchéry</h3>
-          <p>Études secondaires supérieures, 2011.</p>
-          <p>Obtenu avec Mention Très Bien et 85%.</p>
-        </section>
-
-        <!-- Éducation 3 -->
-        <section class="education-item">
-          <h3>SSLC (Lycée) - Amalorpavam, Puduchéry</h3>
-          <p>Études secondaires, 2009.</p>
-          <p>Obtenu avec Mention Très Bien et 92%.</p>
-        </section>
-      </div>
-    </section>
-
-
-    <!-- *****************  CONTACT / MÉDIAS SOCIAUX  ***************** -->
-    <footer id="contact">
-      <div class="content-wrap">
-        <h2>Restons en Contact !</h2>
-
-        <!-- Liens médias sociaux et de contact. Ajoutez ou supprimez des réseaux. -->
-        <div class="contact-info">
-          <a href="mailto:zayidu11@gmail.com">
-            <i class="far fa-envelope" aria-hidden="true"></i>
-            <span class="hide-m">zayidu11@gmail.com</span>
-          </a>
-
-          <!-- <a href="https://zayidu.github.io/portfolio/fr/">
-            <i class="fas fa-portrait"></i>
-            <span class="hide-m">Portfolio</span>
-          </a> -->
-
-          <a href="https://www.linkedin.com/in/zayidu/" target="_blank">
-            <i class="fab fa-linkedin" aria-hidden="true"></i>
-            <span class="hide-m">LinkedIn</span>
-          </a>
-
-          <a href="https://www.facebook.com/zayidu" target="_blank">
-            <i class="fab fa-facebook-f" aria-hidden="true"></i>
-            <span class="hide-m">Facebook</span>
-          </a>
-          <!-- <a href="https://twitter.com/zayidu" target="_blank">
-            <i class="fab fa-twitter" aria-hidden="true"></i>
-            <span class="hide-m">Twitter</span>
-          </a> -->
-          <a href="https://x.com/zayidu" target="_blank">
-            <svg aria-hidden="true" viewBox="0 0 1200 1227" width="14" height="14" focusable="false">
-              <path fill="currentColor"
-                d="M714.163 519.284 1160.89 0H1055.19L667.137 450.887 357.328 0H0l468.492 681.821L0 1226.37h105.693l409.758-476.152 327.221 476.152H1200L714.137 519.284h.026ZM569.01 687.828l-47.399-67.894L144.011 79.694h162.604l304.797 436.042 47.399 67.894 396.2 567.103H892.407L569.01 687.854v-.026Z" />
-            </svg>
-            <span class="hide-m"></span>
-          </a>
-        </div>
-
-        <!-- <ul class="contact-list">
-            <li><a href="mailto:zayidu11@gmail.com">zayidu11@gmail.com</a></li>
+        <!-- Education -->
+        <section id="education">
+          <h2>Formation</h2>
+          <ul class="ci">
             <li>
-              <a href="https://zayidu.github.io/portfolio/" target="_blank"
-                >zayidu.com</a
-              >
+              <div class="w">
+                <b></b><i></i
+                ><svg class="rz" width="44" height="18" aria-hidden="true"><path d="M0 9h5l3-7 6 14 6-14 6 14 6-14 5 7h7" /></svg><i></i
+                ><span class="lt" aria-hidden="true"
+                  ><b></b><i></i
+                  ><svg class="rz" width="44" height="18" aria-hidden="true"><path d="M0 9h5l3-7 6 14 6-14 6 14 6-14 5 7h7" /></svg><i></i
+                ></span>
+              </div>
+              <div class="t">
+                <div class="y">2009</div>
+                <h3>Amalorpavam Higher Secondary School, Pondichéry</h3>
+                <p>Études secondaires</p>
+                <p>Mention Très Bien, 92 %</p>
+              </div>
             </li>
             <li>
-              <a href="https://twitter.com/zayidu" target="_blank">Twitter</a>
+              <div class="w">
+                <b></b><i></i
+                ><svg class="rz" width="44" height="18" aria-hidden="true"><path d="M0 9h5l3-7 6 14 6-14 6 14 6-14 5 7h7" /></svg><i></i
+                ><span class="lt" aria-hidden="true"
+                  ><b></b><i></i
+                  ><svg class="rz" width="44" height="18" aria-hidden="true"><path d="M0 9h5l3-7 6 14 6-14 6 14 6-14 5 7h7" /></svg><i></i
+                ></span>
+              </div>
+              <div class="t">
+                <div class="y">2011</div>
+                <h3>Amalorpavam Higher Secondary School, Pondichéry</h3>
+                <p>Études secondaires supérieures (équivalent baccalauréat)</p>
+                <p>Mention Très Bien, 85 %</p>
+              </div>
             </li>
             <li>
-              <a href="https://www.linkedin.com/in/zayidu/" target="_blank"
-                >LinkedIn</a
-              >
+              <div class="w">
+                <b></b><i></i><i></i><span class="lt" aria-hidden="true"><b></b><i></i><i></i></span>
+              </div>
+              <div class="t">
+                <div class="y">2011–2015</div>
+                <h3>Université de Pondichéry, SMVEC, Inde</h3>
+                <p>Licence de technologie en génie électrique et électronique</p>
+                <p>Mention Très Bien, moyenne de 7,9/10</p>
+              </div>
             </li>
-          </ul> -->
+          </ul>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="end">
+          <i class="bulb"></i>
+          <h2>Restons en contact</h2>
+          <div class="ct">
+            <p class="hi">Écrivez-moi, ou retrouvez-moi ici.</p>
+            <div class="ml">
+              <a href="mailto:zayidu11@gmail.com">zayidu11@gmail.com</a
+              ><button type="button" id="cp" data-copy="zayidu11@gmail.com" data-done="E-mail copié">Copier l’e-mail</button>
+            </div>
+            <ul>
+              <li style="--i: 0">
+                <a href="https://www.linkedin.com/in/zayidu/" target="_blank" rel="noopener"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"
+                    /></svg
+                  >LinkedIn</a
+                >
+              </li>
+              <li style="--i: 1">
+                <a href="https://github.com/zayidu" target="_blank" rel="noopener"
+                  ><svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                    /></svg
+                  >GitHub</a
+                >
+              </li>
+              <li style="--i: 2">
+                <a href="https://www.strava.com/athletes/32322110" target="_blank" rel="noopener"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"
+                    /></svg
+                  >Strava</a
+                >
+              </li>
+              <li style="--i: 3">
+                <a href="https://x.com/zayidu" target="_blank" rel="noopener"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+                    /></svg
+                  >X</a
+                >
+              </li>
+              <li style="--i: 4">
+                <a href="https://www.facebook.com/zayidu" target="_blank" rel="noopener"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 8.5V6.7c0-.8.5-1 1-1h2.5V2h-3.4C10.6 2 9.5 4.5 9.5 6.4v2.1H7v4h2.5V22H14v-9.5h3l.5-4z" /></svg
+                  >Facebook</a
+                >
+              </li>
+            </ul>
+          </div>
+        </section>
       </div>
-    </footer>
-
-  </main>
-  <button class="back-to-top" type="button" aria-label="Retour en haut" data-back-to-top>
-    <span class="back-to-top__arrow" aria-hidden="true">↑</span>
-    <span class="back-to-top__label">Haut</span>
-  </button>
-  <script src="../scripts/index.js"></script>
-  <script src="../scripts/motion.js"></script>
-</body>
-
+    </main>
+    <div id="ts" role="status"></div>
+    <script src="../scripts/circuit.js"></script>
+  </body>
 </html>
