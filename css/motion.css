@@ -1,0 +1,17 @@
+/* Scroll animations, same in day and dark mode (see scripts/motion.js).
+   data-reveal exists only while an element is off screen, waiting to animate in
+   again, so nothing here applies to content being read.
+   Printing and "reduce motion" always show everything. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal='write'],
+  [data-reveal='rise'],
+  [data-reveal='unveil'] {
+    opacity: 0;
+  }
+
+  /* French flag bands on the DELF B2 section */
+  [data-reveal='flag']:before,
+  [data-reveal='flag']:after {
+    transform: scaleX(0);
+  }
+}

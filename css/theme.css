@@ -86,6 +86,7 @@
     --dark-base: #1c1c1e;
     --dark-raised: #272729;
     --dark-card: #2c2c2e;
+    --dark-flag-white: #c8c8cd;
     --dark-control: #3a3a3c;
     --dark-line: #5a5a5e;
     --dark-text: #dcdce0;
@@ -234,16 +235,32 @@
     border-bottom-color: var(--dark-line);
   }
 
-  /* DELF B2: one rounded panel, lit from its edges in the French blue and red */
+  /* DELF B2: a soft French flag. Blue and red fade into a dimmed white centre */
   :root[data-theme='dark'] .flag {
-    background: var(--dark-card);
+    background: var(--dark-flag-white);
+    background-clip: padding-box;
     border-color: transparent;
     border-radius: 18px;
   }
 
   :root[data-theme='dark'] .delf-b2 {
-    background: var(--dark-card);
-    color: var(--dark-text);
+    background: var(--dark-flag-white);
+    color: #2c2c2e;
+  }
+
+  :root[data-theme='dark'] .delf-b2 h2,
+  :root[data-theme='dark'] .delf-b2 h3,
+  :root[data-theme='dark'] .delf-b2 strong {
+    color: #1c1c1e;
+  }
+
+  :root[data-theme='dark'] .delf-b2 a.btn-b2 {
+    color: #004a99;
+  }
+
+  :root[data-theme='dark'] .delf-b2 a.btn-b2:hover,
+  :root[data-theme='dark'] .delf-b2 a.btn-b2:focus {
+    color: #1c1c1e;
   }
 
   :root[data-theme='dark'] .flag:before {

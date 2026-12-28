@@ -1211,3 +1211,19 @@ footer {
     opacity: 0.98;
   }
 }
+
+/* Keep the menu on a single line on small tablets and very narrow phones
+---------------------------------- */
+@media screen and (min-width: 860px) and (max-width: 959px) {
+  nav a {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+@media screen and (max-width: 340px) {
+  nav a {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
