@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&amp;family=Montserrat:wght@400;600&amp;display=swap" />
-    <link rel="stylesheet" href="../css/circuit.css?v=2" />
+    <link rel="stylesheet" href="../css/circuit.css?v=3" />
     <script src="../scripts/theme.js?v=3"></script>
   </head>
   <body>
@@ -104,12 +104,13 @@
             <h1>
               Zayidu <span class="nw">Ansari<i class="cur" aria-hidden="true"></i></span>
             </h1>
-            <p class="role">Architecte SAP : S/4HANA, RAP, Fiori et BTP</p>
+            <p class="role">Architecte SAP <span>S/4HANA · RAP · CDS · Fiori · BTP · Cloud</span></p>
+            <p class="tag">Un core propre. <em>Des applications rapides.</em></p>
             <p class="lead">
-              Je conçois des applications S/4HANA et je pilote les équipes qui les développent, avec RAP, CDS, OData V4 et Fiori. Clean core
-              d’abord, avec des extensions side-by-side sur BTP. 11 ans d’expérience SAP, trois certifications SAP, aujourd’hui chez CGI.
+              Je transforme des applications SAP vieillissantes en applications S/4HANA rapides, prêtes pour la prochaine montée de version.
+              Du premier schéma d’architecture à la recette finale, je reste aux commandes.
             </p>
-            <p>En dehors du travail : les voyages, la lecture, le CrossFit, et pas mal de natation, de vélo et de course à pied.</p>
+            <p>Après le code : voyager, nager, pédaler, courir. Et recommencer.</p>
           </div>
         </section>
 
@@ -120,8 +121,7 @@
             <div class="chip">
               <h3>Architecture</h3>
               <p>
-                Architecture applicative S/4HANA et BTP, clean core, extensibilité in-app et side-by-side, refonte SEGW vers RAP, audit de
-                code, dossiers d’architecture
+                S/4HANA, clean core, extensibilité in-app et side-by-side, refonte SEGW vers RAP, audit de code, dossiers d’architecture
               </p>
             </div>
             <div class="chip">
@@ -557,7 +557,7 @@
             </ul>
           </details>
           <div id="flow">
-            <h3>De la vue CDS à React</h3>
+            <h3>De la vue CDS à l’application Fiori ou React</h3>
             <div class="fs">
               <div class="rail">
                 <i class="run"></i>
@@ -567,27 +567,43 @@
                 <button type="button" aria-pressed="false" data-text="La définition du service, exposée en OData V4 par un binding.">
                   <i></i>Service
                 </button>
-                <button type="button" aria-pressed="false" data-text="Le navigateur lit la collection OData."><i></i>JS</button>
-                <button type="button" aria-pressed="false" data-text="La réponse est typée : les erreurs se voient dès le build.">
+                <button
+                  type="button"
+                  aria-pressed="false"
+                  data-text="Fiori Elements : les annotations décrivent la liste, SAP génère l’écran."
+                >
+                  <i></i>Fiori
+                </button>
+                <button
+                  type="button"
+                  aria-pressed="false"
+                  data-text="React : l’application lit le même service OData, avec des données typées."
+                >
                   <i></i>TS
                 </button>
-                <button type="button" aria-pressed="true" data-text="React affiche la liste."><i></i>React</button>
+                <button type="button" aria-pressed="true" data-text="React affiche la liste, avec un design sur mesure.">
+                  <i></i>React
+                </button>
               </div>
-              <p class="ex">React affiche la liste.</p>
+              <p class="ex">React affiche la liste, avec un design sur mesure.</p>
               <div class="ed">
                 <div class="cs">
-                  <pre tabindex="0"><span class="k">define</span> <span class="k">view</span> <span class="k">entity</span> ZC_Project
+                  <pre tabindex="0"><span class="n">@Metadata.allowExtensions</span>: true
+<span class="k">define</span> <span class="k">view</span> <span class="k">entity</span> ZC_Project
   <span class="k">as</span> <span class="k">select</span> <span class="k">from</span> zproject
 { <span class="k">key</span> id <span class="k">as</span> Id, title <span class="k">as</span> Title }</pre>
                   <pre tabindex="0"><span class="k">define</span> <span class="k">service</span> ZUI_PROJECTS {
   <span class="k">expose</span> ZC_Project <span class="k">as</span> Projects;
 }</pre>
-                  <pre tabindex="0"><span class="k">const</span> res = <span class="k">await</span> fetch(url);
-<span class="k">const</span> { value } = <span class="k">await</span> res.json();</pre>
-                  <pre tabindex="0"><span class="k">interface</span> Project {
-  Id: string;
-  Title: string;
-}</pre>
+                  <pre tabindex="0"><span class="n">@Metadata.layer</span>: #CUSTOMER
+<span class="k">annotate</span> <span class="k">entity</span> ZC_Project <span class="k">with</span>
+{ <span class="n">@UI.lineItem</span>: [{ position: 10 }]
+  Title; }</pre>
+                  <pre tabindex="0"><span class="k">type</span> Project =
+  { Id: string; Title: string };
+<span class="k">const</span> res = <span class="k">await</span> fetch(url);
+<span class="k">const</span> projects: Project[] =
+  (<span class="k">await</span> res.json()).value;</pre>
                   <pre tabindex="0" class="on">{projects.map((p) =&gt; (
   &lt;<span class="n">li</span> key={p.Id}&gt;{p.Title}&lt;/<span class="n">li</span>&gt;
 ))}</pre>
@@ -706,7 +722,8 @@
         </section>
       </div>
     </main>
+    <footer class="A site-foot">© <span id="yr">2026</span> Zayidu Ansari</footer>
     <div id="ts" role="status"></div>
-    <script src="../scripts/circuit.js"></script>
+    <script src="../scripts/circuit.js?v=3"></script>
   </body>
 </html>

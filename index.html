@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&amp;family=Montserrat:wght@400;600&amp;display=swap" />
-    <link rel="stylesheet" href="css/circuit.css?v=2" />
+    <link rel="stylesheet" href="css/circuit.css?v=3" />
     <script src="scripts/theme.js?v=3"></script>
   </head>
   <body>
@@ -98,12 +98,13 @@
             <h1>
               Zayidu <span class="nw">Ansari<i class="cur" aria-hidden="true"></i></span>
             </h1>
-            <p class="role">SAP Architect: S/4HANA, RAP, Fiori and BTP</p>
+            <p class="role">SAP Architect <span>S/4HANA · RAP · CDS · Fiori · BTP · Cloud</span></p>
+            <p class="tag">Keep the core clean. <em>Make the rest fast.</em></p>
             <p class="lead">
-              I design S/4HANA applications and lead the teams that build them, with RAP, CDS, OData V4 and Fiori. Clean core first, with
-              side-by-side extensions on BTP. 11 years in SAP, three SAP certifications, now at CGI.
+              I turn ageing SAP applications into fast S/4HANA ones, ready for the next upgrade. From the first architecture sketch to the
+              final acceptance test, I stay on it.
             </p>
-            <p>Outside work I travel, read, do CrossFit, and spend a fair amount of time swimming, cycling and running.</p>
+            <p>After hours: travel, swim, bike, run. Repeat.</p>
           </div>
         </section>
 
@@ -113,10 +114,7 @@
           <div class="chips">
             <div class="chip">
               <h3>Architecture</h3>
-              <p>
-                S/4HANA and BTP application design, clean core, in-app and side-by-side extensibility, SEGW to RAP, code audits, design
-                documents
-              </p>
+              <p>S/4HANA, clean core, in-app and side-by-side extensibility, SEGW to RAP, code audits, design documents</p>
             </div>
             <div class="chip">
               <h3>ABAP and RAP</h3>
@@ -494,7 +492,7 @@
             </ul>
           </details>
           <div id="flow">
-            <h3>From CDS view to React</h3>
+            <h3>From CDS view to Fiori or React app</h3>
             <div class="fs">
               <div class="rail">
                 <i class="run"></i>
@@ -502,27 +500,39 @@
                 <button type="button" aria-pressed="false" data-text="The service definition, exposed as OData V4 through a binding.">
                   <i></i>Service
                 </button>
-                <button type="button" aria-pressed="false" data-text="The browser reads the OData collection."><i></i>JS</button>
-                <button type="button" aria-pressed="false" data-text="The response gets a type, so mistakes show up at build time.">
+                <button
+                  type="button"
+                  aria-pressed="false"
+                  data-text="Fiori Elements: annotations describe the list, SAP builds the screen."
+                >
+                  <i></i>Fiori
+                </button>
+                <button type="button" aria-pressed="false" data-text="React: the app reads the same OData service, with typed data.">
                   <i></i>TS
                 </button>
-                <button type="button" aria-pressed="true" data-text="React renders the list."><i></i>React</button>
+                <button type="button" aria-pressed="true" data-text="React renders the list, in a design made to measure.">
+                  <i></i>React
+                </button>
               </div>
-              <p class="ex">React renders the list.</p>
+              <p class="ex">React renders the list, in a design made to measure.</p>
               <div class="ed">
                 <div class="cs">
-                  <pre tabindex="0"><span class="k">define</span> <span class="k">view</span> <span class="k">entity</span> ZC_Project
+                  <pre tabindex="0"><span class="n">@Metadata.allowExtensions</span>: true
+<span class="k">define</span> <span class="k">view</span> <span class="k">entity</span> ZC_Project
   <span class="k">as</span> <span class="k">select</span> <span class="k">from</span> zproject
 { <span class="k">key</span> id <span class="k">as</span> Id, title <span class="k">as</span> Title }</pre>
                   <pre tabindex="0"><span class="k">define</span> <span class="k">service</span> ZUI_PROJECTS {
   <span class="k">expose</span> ZC_Project <span class="k">as</span> Projects;
 }</pre>
-                  <pre tabindex="0"><span class="k">const</span> res = <span class="k">await</span> fetch(url);
-<span class="k">const</span> { value } = <span class="k">await</span> res.json();</pre>
-                  <pre tabindex="0"><span class="k">interface</span> Project {
-  Id: string;
-  Title: string;
-}</pre>
+                  <pre tabindex="0"><span class="n">@Metadata.layer</span>: #CUSTOMER
+<span class="k">annotate</span> <span class="k">entity</span> ZC_Project <span class="k">with</span>
+{ <span class="n">@UI.lineItem</span>: [{ position: 10 }]
+  Title; }</pre>
+                  <pre tabindex="0"><span class="k">type</span> Project =
+  { Id: string; Title: string };
+<span class="k">const</span> res = <span class="k">await</span> fetch(url);
+<span class="k">const</span> projects: Project[] =
+  (<span class="k">await</span> res.json()).value;</pre>
                   <pre tabindex="0" class="on">{projects.map((p) =&gt; (
   &lt;<span class="n">li</span> key={p.Id}&gt;{p.Title}&lt;/<span class="n">li</span>&gt;
 ))}</pre>
@@ -641,7 +651,8 @@
         </section>
       </div>
     </main>
+    <footer class="A site-foot">© <span id="yr">2026</span> Zayidu Ansari</footer>
     <div id="ts" role="status"></div>
-    <script src="scripts/circuit.js"></script>
+    <script src="scripts/circuit.js?v=3"></script>
   </body>
 </html>

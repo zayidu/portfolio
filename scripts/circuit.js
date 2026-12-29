@@ -20,12 +20,14 @@
   /* Menu: the light runs to the current section ---------------------------- */
   let current = -1;
   let jumpUntil = 0;
+  let browsedAt = null; // page position when the reader swiped the menu by hand
 
   const middle = (link) => link.offsetLeft + link.offsetWidth / 2;
 
   const mark = (index, force) => {
     if (index === current && !force) return;
     current = index;
+    browsedAt = null;
 
     links.forEach((link, i) => {
       link.classList.toggle("on", i === index);
@@ -47,7 +49,7 @@
     jumpUntil = Date.now() + 1500;
     scrollTo({ top, behavior });
     history.replaceState(null, "", index ? links[index].hash : location.pathname + location.search);
-    mark(index);
+    mark(index, true);
   };
 
   links.forEach((link, index) => {
@@ -56,6 +58,45 @@
       goTo(index);
     });
   });
+
+  // The menu can be swiped on its own. It comes back to the current section once the page scrolls
+  let drag = null;
+
+  nav.addEventListener("pointerdown", (event) => {
+    browsedAt = scrollY;
+    // Fingers and trackpads scroll by themselves, a mouse needs help
+    drag = event.pointerType === "mouse" && event.button === 0 ? { x: event.clientX, left: nav.scrollLeft, moved: false } : null;
+  });
+  nav.addEventListener("pointermove", (event) => {
+    if (!drag || !(event.buttons & 1)) return;
+
+    const distance = event.clientX - drag.x;
+
+    if (!drag.moved && Math.abs(distance) < 6) return;
+    if (!drag.moved) nav.setPointerCapture(event.pointerId);
+    drag.moved = true;
+    nav.scrollTo({ left: drag.left - distance, behavior: "instant" });
+  });
+  nav.addEventListener("dragstart", (event) => event.preventDefault());
+  // Letting go after a drag is not a click
+  nav.addEventListener(
+    "click",
+    (event) => {
+      if (drag?.moved) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      drag = null;
+    },
+    true,
+  );
+  nav.addEventListener(
+    "wheel",
+    (event) => {
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) browsedAt = scrollY;
+    },
+    { passive: true },
+  );
 
   $(".nm", header).addEventListener("click", (event) => {
     event.preventDefault();
@@ -88,6 +129,7 @@
     sections.forEach((section) => {
       const heading = $("h2", section);
 
+      if (heading) section.classList.toggle("stuck", heading.getBoundingClientRect().top < headerBottom + 9);
       if (heading) section.classList.toggle("hot", heading.getBoundingClientRect().top < top + length * progress);
     });
 
@@ -96,6 +138,8 @@
     if (scrollY < 20) mark(0);
     else if (atEnd) mark(links.length - 1);
     else mark(targets.reduce((last, target, i) => (target.getBoundingClientRect().top < headerBottom + 104 ? i : last), 0));
+
+    if (browsedAt !== null && Math.abs(scrollY - browsedAt) > 24) mark(current, true);
   };
 
   let frame = 0;
@@ -113,6 +157,8 @@
   addEventListener("scrollend", () => {
     jumpUntil = 0;
   });
+  // Section titles stick right below the header, whatever its height
+  new ResizeObserver(() => root.style.setProperty("--hh", `${header.offsetHeight}px`)).observe(header);
   // Also covers opened jobs, older projects, loaded fonts and rotated phones
   new ResizeObserver(() => {
     schedule();
@@ -259,4 +305,58 @@
   });
 
   update();
+
+  /* Name: types itself when the page opens at the top ------------------------- */
+  // The text stays in the page: letters not typed yet are only painted transparent
+  if (!calm && globalThis.Highlight && CSS.highlights && !location.hash && scrollY < 20) {
+    const cursor = $(".cur", title);
+    const texts = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    const letters = [];
+
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+
+      [...node.data].forEach((letter, i) => {
+        if (letter.trim()) letters.push([node, i]);
+      });
+    }
+
+    const last = letters.at(-1);
+    const untyped = new Range();
+    const box = ([node, i]) => {
+      const range = new Range();
+
+      range.setStart(node, i);
+      range.setEnd(node, i + 1);
+      return range.getBoundingClientRect();
+    };
+
+    const type = (count) => {
+      if (count === letters.length) {
+        CSS.highlights.delete("untyped");
+        cursor.style.translate = cursor.style.animation = "";
+        return;
+      }
+
+      const from = box(letters[Math.max(count - 1, 0)]);
+      const end = box(last);
+
+      untyped.setStart(...letters[count]);
+      untyped.setEnd(last[0], last[1] + 1);
+      cursor.style.translate = `${(count ? from.right : from.left) - end.right}px ${from.top - end.top}px`;
+
+      // An even rhythm looks robotic: vary it a little, and breathe between the two words
+      const wordStart = count && letters[count][0] !== letters[count - 1][0];
+      const pause = count ? 80 + Math.random() * 70 + (wordStart ? 170 : 0) : 500;
+
+      setTimeout(type, pause, count + 1);
+    };
+
+    cursor.style.animation = "none";
+    CSS.highlights.set("untyped", new Highlight(untyped));
+    type(0);
+  }
+
+  /* Footer: keeps the copyright year current */
+  $("#yr").textContent = new Date().getFullYear();
 })();
