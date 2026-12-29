@@ -1633,6 +1633,13 @@ section[id] {
     border-image-source: linear-gradient(var(--bg), var(--bg));
   }
 }
+/* room under the titles: the band behind a title (22px) must never cover the content */
+.A section:not(.end) > h2 + * {
+  margin-top: 28px;
+}
+.A section > h2 + .tp {
+  margin-top: 40px; /* its round lights stand above the line */
+}
 /* links: one spark runs along the wire on hover */
 @property --spark {
   syntax: "<angle>";
