@@ -61,9 +61,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 15;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: var(--bg); /* solid: nothing shows through while scrolling */
   color: var(--ink);
   transition: box-shadow 0.5s;
 }
@@ -118,9 +116,13 @@ img {
   color: var(--soft);
   transition: color 0.35s;
 }
-#hd nav a:hover,
 #hd nav .on {
   color: var(--st);
+}
+/* phones: no coloured box on the tapped item, the light on the track answers the tap */
+#hd a,
+#hd button {
+  -webkit-tap-highlight-color: transparent;
 }
 #hd nav .on {
   font-weight: 600;
@@ -161,8 +163,14 @@ img {
     box-shadow 0.4s 0.25s,
     transform 0.4s 0.25s;
 }
-#hd nav a:hover:after {
-  transform: scale(1.25);
+/* mouse only: on a touch screen this would stay after the tap */
+@media (hover: hover) {
+  #hd nav a:hover {
+    color: var(--st);
+  }
+  #hd nav a:hover:after {
+    transform: scale(1.25);
+  }
 }
 #hd nav .past:after {
   background: var(--cu);
@@ -180,6 +188,7 @@ img {
   height: 2px;
   background: #ffb347;
   box-shadow: 0 0 8px #ffb347;
+  clip-path: inset(-10px 0); /* the glow stops at the ends of the line */
   transform-origin: left;
   transform: scaleX(0);
   transition: transform 0.7s cubic-bezier(0.4, 0.1, 0.2, 1);
@@ -399,12 +408,6 @@ img {
 #flow h3 {
   margin-bottom: 18px;
 }
-.A .hint {
-  margin: -14px 0 26px;
-}
-.A #work .hint {
-  margin-bottom: 10px;
-}
 .A .fs {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -547,6 +550,13 @@ img {
   --pin: #a8917f;
   --off: #5c483c;
   --led: #7df0a0;
+}
+/* day: white header, edged with a thin line instead of a shadow */
+:root:not([data-theme="dark"]) #hd {
+  --bg: #fff;
+}
+:root:not([data-theme="dark"]) #hd.up {
+  box-shadow: 0 1px 0 var(--off);
 }
 .A a {
   color: var(--cu);
@@ -1614,9 +1624,12 @@ section[id] {
     position: sticky;
     top: calc(var(--hh, 76px) + 8px);
     z-index: 5;
+    /* always there: switched on by a script, it came late and dark content flashed under the header */
+    border-image: linear-gradient(var(--bg) 82%, transparent) fill 0 / 0 / 8px 16px 22px;
   }
-  .A .stuck > h2 {
-    border-image: linear-gradient(var(--bg) 82%, transparent) fill 0 / 0 / 8px 16px 12px;
+  /* day: a fade over dark pictures looks like a shadow */
+  :root:not([data-theme="dark"]) .A section:not(.end) > h2 {
+    border-image-source: linear-gradient(var(--bg), var(--bg));
   }
 }
 /* links: one spark runs along the wire on hover */
@@ -1772,6 +1785,22 @@ section[id] {
 }
 .A #certification-b2 > h2:before {
   --wire: var(--fly);
+}
+/* phones: the whole shape sits between the dot and the title */
+@media (max-width: 640px) {
+  .A section:not(.end) > h2:before {
+    left: -29px;
+    width: 25px;
+  }
+  .A section:not(.end) > h2:after {
+    left: -51px;
+    top: 8px;
+  }
+  .A #work > h2:before,
+  .A #education > h2:before {
+    -webkit-mask-size: 100% 10px;
+    mask-size: 100% 10px;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .A .now > h2:before {

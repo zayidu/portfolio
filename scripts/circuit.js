@@ -27,6 +27,7 @@
   /* Menu: the light runs to the current section ---------------------------- */
   let current = -1;
   let jumpUntil = 0;
+  let landedAt = null; // page position where a menu click ended
   let browsedAt = null; // page position when the reader swiped the menu by hand
 
   const middle = (link) => link.offsetLeft + link.offsetWidth / 2;
@@ -54,6 +55,7 @@
     const top = index ? targets[index].getBoundingClientRect().top + scrollY - header.offsetHeight - 14 : 0;
 
     jumpUntil = Date.now() + 1500;
+    landedAt = null;
     scrollTo({ top, behavior });
     history.replaceState(null, "", index ? links[index].hash : location.pathname + location.search);
     mark(index, true);
@@ -108,7 +110,8 @@
   $(".nm", header).addEventListener("click", (event) => {
     event.preventDefault();
     goTo(0);
-    links[0].focus({ preventScroll: true });
+    // Keyboard only: after a tap or a mouse click it would leave a frame around the first item
+    if (event.currentTarget.matches(":focus-visible")) links[0].focus({ preventScroll: true });
   });
 
   // The other language opens at the same section
@@ -136,7 +139,6 @@
     sections.forEach((section) => {
       const heading = $("h2", section);
 
-      if (heading) section.classList.toggle("stuck", heading.getBoundingClientRect().top < headerBottom + 9);
       if (heading) section.classList.toggle("hot", heading.getBoundingClientRect().top < top + length * progress);
     });
 
@@ -146,6 +148,9 @@
     sections.forEach((section) => section.classList.toggle("now", section === reading));
 
     if (Date.now() < jumpUntil) return;
+    // Near the page end the clicked section cannot reach the top: its mark stays anyway
+    if (landedAt !== null && Math.abs(scrollY - landedAt) < 8) return;
+    landedAt = null;
 
     if (scrollY < 20) mark(0);
     else if (atEnd) mark(links.length - 1);
@@ -167,6 +172,7 @@
   addEventListener("scroll", schedule, { passive: true });
   // A menu click keeps its own mark until the reader scrolls again
   addEventListener("scrollend", () => {
+    if (Date.now() < jumpUntil) landedAt = scrollY;
     jumpUntil = 0;
   });
   // Section titles stick right below the header, whatever its height
