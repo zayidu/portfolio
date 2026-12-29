@@ -660,7 +660,8 @@ img {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 26px 44px;
-  padding: 0 12px;
+  padding: 0 12px 2px; /* spare: no hairline when the title strip meets the last box */
+  clip-path: inset(-30px -30px 1px); /* a box still rising never shows below, next to the header */
 }
 .A .chip {
   position: relative;
