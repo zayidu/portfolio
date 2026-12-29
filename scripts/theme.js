@@ -43,7 +43,7 @@
     const bar = document.querySelector('meta[name="theme-color"]');
 
     if (bar) {
-      bar.content = isDark() ? "#0f3a2b" : "#fafaf6";
+      bar.content = isDark() ? "#1f1613" : "#fafaf6";
     }
 
     if (button) {

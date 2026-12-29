@@ -55,7 +55,7 @@ img {
   background: currentColor;
 }
 [data-theme="dark"] body {
-  background: #0f3a2b;
+  background: #1f1613;
 }
 #hd {
   position: sticky;
@@ -361,8 +361,8 @@ img {
   --k: #ffb0ea;
   --sx: #a5ecb5;
   --nx: #9fd0ff;
-  --cx: #9dbbab;
-  --panel: #0a2a1f;
+  --cx: #bfa594;
+  --panel: #281c18;
 }
 .A .k {
   color: var(--k);
@@ -536,17 +536,17 @@ img {
 }
 [data-theme="dark"] .A,
 [data-theme="dark"] #hd {
-  --bg: #0f3a2b;
-  --grid: #134434;
-  --ink: #dcebe2;
-  --st: #fff;
-  --soft: #a9c7b7;
-  --cu: #e6a56c;
-  --chip: #0a1a14;
-  --ct: #e4f1ea;
-  --pin: #c8cfc9;
-  --off: #4c6a5d;
-  --led: #6dff9c;
+  --bg: #1f1613;
+  --grid: #291e1a;
+  --ink: #eee1d7;
+  --st: #ffffff;
+  --soft: #c4ab9a;
+  --cu: #f0a974;
+  --chip: #32241e;
+  --ct: #f5e9df;
+  --pin: #a8917f;
+  --off: #5c483c;
+  --led: #7df0a0;
 }
 .A a {
   color: var(--cu);
