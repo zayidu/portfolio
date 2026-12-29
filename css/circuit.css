@@ -1699,6 +1699,189 @@ section[id] {
     }
   }
 }
+/* four small wires: a flight, a wave, wheels, a pulse */
+.A {
+  --fly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 24 10' width='24' height='10' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M1 9Q12-3 23 9' stroke-dasharray='3 2.4'/%3E%3C/svg%3E");
+  --swim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 16 10' width='16' height='10' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 5Q4-1 8 5T16 5'/%3E%3C/svg%3E");
+  --bike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 10' width='32' height='10' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Ccircle cx='8' cy='5' r='3.6'/%3E%3Ccircle cx='24' cy='5' r='3.6'/%3E%3Cpath d='M-99 5H4.4M11.6 5h8.8M27.6 5H131'/%3E%3C/svg%3E");
+  --run: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10' width='24' height='10' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M-12 6h19l3-5 4 8 3-3h19' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+/* after hours: each word has its own wire, a light runs through them in turn */
+.A .hob {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 11px;
+}
+.A .hob:after {
+  --idle: color-mix(in srgb, var(--cu) 60%, transparent);
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  background: linear-gradient(90deg, var(--idle) 38%, #ff9d1c 46%, #ffc14d 50%, #ff9d1c 54%, var(--idle) 62%) 100% 0 / 300% 100%;
+  filter: drop-shadow(0 0 3px rgba(255, 170, 60, 0.35));
+  -webkit-mask: var(--wire) 0 0 / var(--fit, auto) 10px round;
+  mask: var(--wire) 0 0 / var(--fit, auto) 10px round;
+  animation: hob 6s var(--turn, 0s) ease-in-out infinite;
+}
+.A .hob-fly {
+  --wire: var(--fly);
+}
+.A .hob-swim {
+  --wire: var(--swim);
+  --turn: 0.7s;
+}
+.A .hob-bike {
+  --wire: var(--bike);
+  --fit: 100%; /* always two wheels */
+  --turn: 1.4s;
+}
+.A .hob-run {
+  --wire: var(--run);
+  --turn: 2.1s;
+}
+@keyframes hob {
+  20%,
+  100% {
+    background-position-x: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .A .hob:after {
+    animation: none;
+  }
+}
+/* section titles: the short wire takes one of the four shapes, the current loops through it in the section being read */
+.A section:not(.end) > h2:before {
+  --wire: var(--swim);
+  top: 13px;
+  height: 10px;
+  background: linear-gradient(90deg, var(--cu) 38%, #ff9d1c 46%, #ffc14d 50%, #ff9d1c 54%, var(--cu) 62%) 100% 0 / 300% 100%;
+  -webkit-mask: var(--wire) 0 0 / var(--fit, auto) 10px round;
+  mask: var(--wire) 0 0 / var(--fit, auto) 10px round;
+}
+.A #work > h2:before,
+.A #education > h2:before {
+  --wire: var(--bike);
+  /* two wheels, clear of the round dot */
+  -webkit-mask: var(--wire) 100% 0 / calc(100% - 9px) 10px no-repeat;
+  mask: var(--wire) 100% 0 / calc(100% - 9px) 10px no-repeat;
+}
+.A #certification > h2:before {
+  --wire: var(--run);
+}
+.A #certification-b2 > h2:before {
+  --wire: var(--fly);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .A .now > h2:before {
+    animation: hob-loop 2.4s 0.2s ease-in-out infinite;
+  }
+}
+@keyframes hob-loop {
+  50%,
+  100% {
+    background-position-x: 0;
+  }
+}
+/* education: the current reaches the degree, the words switch on, then a spark runs through now and then */
+.A .volt {
+  font-weight: 600;
+  color: var(--cu);
+  background: linear-gradient(100deg, var(--cu) 42%, #ff9d1c 47%, #ffd257 50%, #ff9d1c 53%, var(--cu) 58%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .A .ci.on .volt {
+    animation: volt 7s 2.7s ease-in-out infinite;
+  }
+}
+@keyframes volt {
+  0%,
+  2.5%,
+  5% {
+    opacity: 1;
+  }
+  1.2%,
+  3.7% {
+    opacity: 0.35;
+  }
+  5% {
+    background-position-x: 100%;
+  }
+  26%,
+  100% {
+    background-position-x: 0;
+  }
+}
+/* footer: the four wires together */
+.site-foot .tri {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.site-foot .tri .hob {
+  width: 48px;
+  height: 10px;
+  padding: 0;
+}
+/* opening: the name crosses the page without making it wider */
+.intro .A,
+.shown .A {
+  overflow-x: clip;
+}
+/* opening: the rest of the page appears once the name is typed */
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes show-anyway {
+  from {
+    opacity: 0;
+  }
+}
+@media screen {
+  .intro,
+  .shown {
+    & #hd,
+    & .A .flow,
+    & #about:before,
+    & #about .plug,
+    & #about h1 ~ p,
+    & .A section:not(#about),
+    & .site-foot {
+      animation: show 0.6s var(--wait, 0s) ease-out both;
+    }
+    & #about .tag {
+      --wait: 0.1s;
+    }
+    & #about .lead {
+      --wait: 0.2s;
+    }
+    & #about .lead ~ p {
+      --wait: 0.3s;
+    }
+    & .A section:not(#about) {
+      --wait: 0.35s;
+    }
+  }
+  /* safety net: visible after 3 s even if the typing never ends */
+  .intro {
+    & #hd,
+    & .A .flow,
+    & #about:before,
+    & #about .plug,
+    & #about h1 ~ p,
+    & .A section:not(#about),
+    & .site-foot {
+      animation: show-anyway 0.6s 3s both;
+    }
+  }
+}
 /* name: letters not typed yet, see circuit.js */
 ::highlight(untyped) {
   color: transparent;

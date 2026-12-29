@@ -7,6 +7,13 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const behavior = calm ? "auto" : "smooth";
 
+  // Opening: true while the name types itself and the rest of the page waits
+  const intro = root.classList.contains("intro") && scrollY < 20 && performance.now() < 2500;
+  let reveal = () => {};
+  const shown = intro ? new Promise((resolve) => (reveal = resolve)) : Promise.resolve();
+
+  if (!intro) root.classList.remove("intro");
+
   const header = $("#hd");
   const nav = $("nav", header);
   const links = $$("a", nav);
@@ -133,6 +140,11 @@
       if (heading) section.classList.toggle("hot", heading.getBoundingClientRect().top < top + length * progress);
     });
 
+    // The section being read: its short wire carries the current (see .now)
+    const reading = sections.filter((section) => section.getBoundingClientRect().top < headerBottom + 104).pop();
+
+    sections.forEach((section) => section.classList.toggle("now", section === reading));
+
     if (Date.now() < jumpUntil) return;
 
     if (scrollY < 20) mark(0);
@@ -188,11 +200,14 @@
       { rootMargin: "0px 0px -4% 0px" },
     );
 
-    $$(".A h1,.A .plug,.A .chip,.A .job,.A .tp li,.A .cable,.A .pj>li,.A #flow,.A .ci li,.A .ct").forEach((el) => rise.observe(el));
+    if (!intro) rise.observe($(".A h1"));
+    shown.then(() =>
+      $$(".A .plug,.A .chip,.A .job,.A .tp li,.A .cable,.A .pj>li,.A #flow,.A .ci li,.A .ct").forEach((el) => rise.observe(el)),
+    );
   }
 
   /* Power on: chips, certifications, French wires and education line --------- */
-  $$(".A .ci,.A .chip,.A .tp li,.A .cable").forEach((el) => {
+  const powerOn = (el) => {
     if (calm) {
       el.classList.add("on");
       return;
@@ -207,7 +222,9 @@
       },
       { threshold: [0, share] },
     ).observe(el);
-  });
+  };
+
+  shown.then(() => $$(".A .ci,.A .chip,.A .tp li,.A .cable").forEach(powerOn));
 
   /* How I connect SAP and React: loops while on screen ----------------------- */
   const card = $("#flow");
@@ -308,8 +325,10 @@
 
   /* Name: types itself when the page opens at the top ------------------------- */
   // The text stays in the page: letters not typed yet are only painted transparent
-  if (!calm && globalThis.Highlight && CSS.highlights && !location.hash && scrollY < 20) {
+  // It starts on one line in the middle of the screen, then glides to its place
+  if (intro) {
     const cursor = $(".cur", title);
+    const surname = $(".nw", title);
     const texts = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
     const letters = [];
 
@@ -330,11 +349,68 @@
       range.setEnd(node, i + 1);
       return range.getBoundingClientRect();
     };
+    const secondWord = letters.findIndex(([node]) => node === last[0]);
+    let scale = 1;
+
+    // Transforms only: the layout below never moves
+    const centre = () => {
+      title.style.transform = surname.style.transform = cursor.style.translate = "";
+
+      const home = title.getBoundingClientRect();
+      const first = box(letters[0]);
+      const before = box(letters[secondWord - 1]);
+      const after = box(letters[secondWord]);
+      const wrapped = after.top - before.top > 5;
+      const dx = wrapped ? before.right + parseFloat(getComputedStyle(title).fontSize) * 0.2 - after.left : 0;
+      const dy = wrapped ? before.top - after.top : 0;
+      const right = cursor.getBoundingClientRect().right + dx;
+
+      scale = Math.min(1.15, (root.clientWidth - 40) / (right - first.left));
+
+      const x = root.clientWidth / 2 - home.left - scale * ((first.left + right) / 2 - home.left);
+      const y = innerHeight * 0.46 - home.top - scale * ((first.top + first.bottom) / 2 - home.top);
+
+      title.style.transformOrigin = "0 0";
+      title.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      if (wrapped) surname.style.transform = `translate(${dx}px, ${dy}px)`;
+    };
+
+    const land = () => {
+      [title, surname].forEach((el) => {
+        const { transform } = el.style;
+
+        el.style.transform = "";
+        if (!transform) return;
+
+        // On phones the surname first tucks under the first name, then both rise together
+        const path =
+          el === surname
+            ? [
+                { transform, easing: "ease-in" },
+                { transform: transform.replace(/, .*/, ", 0px)"), offset: 0.2, easing: "ease-out" },
+                { transform: "none", offset: 0.5 },
+                { transform: "none" },
+              ]
+            : [{ transform }, { transform: "none" }];
+
+        el.animate(path, { duration: 700, easing: el === surname ? "linear" : "cubic-bezier(.65,0,.2,1)" }).onfinish = () =>
+          (el.style.transformOrigin = "");
+      });
+      cursor.style.translate = cursor.style.animation = "";
+      setTimeout(() => {
+        root.classList.replace("intro", "shown");
+        setTimeout(() => root.classList.remove("shown"), 1400);
+        reveal();
+      }, 310);
+    };
 
     const type = (count) => {
+      centre();
+      title.style.opacity = "";
+
       if (count === letters.length) {
         CSS.highlights.delete("untyped");
-        cursor.style.translate = cursor.style.animation = "";
+        setTimeout(land, 140);
         return;
       }
 
@@ -343,18 +419,21 @@
 
       untyped.setStart(...letters[count]);
       untyped.setEnd(last[0], last[1] + 1);
-      cursor.style.translate = `${(count ? from.right : from.left) - end.right}px ${from.top - end.top}px`;
+      cursor.style.translate = `${((count ? from.right : from.left) - end.right) / scale}px`;
 
       // An even rhythm looks robotic: vary it a little, and breathe between the two words
-      const wordStart = count && letters[count][0] !== letters[count - 1][0];
-      const pause = count ? 80 + Math.random() * 70 + (wordStart ? 170 : 0) : 500;
+      const pause = count ? 32 + Math.random() * 28 + (count === secondWord ? 65 : 0) : 170;
 
       setTimeout(type, pause, count + 1);
     };
 
+    title.style.opacity = 0;
     cursor.style.animation = "none";
     CSS.highlights.set("untyped", new Highlight(untyped));
-    type(0);
+    // Measured with the real font, but never waits long for it
+    Promise.race([document.fonts.load("400 70px Caveat", "Zayidu Ansari"), new Promise((resolve) => setTimeout(resolve, 500))])
+      .catch(() => {})
+      .then(() => type(0));
   }
 
   /* Footer: keeps the copyright year current */

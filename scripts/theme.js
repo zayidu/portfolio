@@ -6,6 +6,12 @@
   // Lets the styles know that scripts run (see .js in css/circuit.css)
   root.classList.add("js");
 
+  // Opening: the name types first, the rest follows (see .intro in css/circuit.css).
+  // Not for links to a section, nor for readers who prefer less motion.
+  if (!location.hash && window.Highlight && CSS.highlights && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    root.classList.add("intro");
+  }
+
   // Storage can be blocked (private browsing, strict settings): the toggle then
   // still works, the choice is just not remembered.
   const readTheme = () => {
